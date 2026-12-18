@@ -41,18 +41,19 @@
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- 1. NAVIGATION BAR -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <div class="nav-brands">
         <a href="#home" class="brand-devsprint">
-          <img src="/assets/img/logo-400.webp" width="400" height="133" alt="DevSprint 2027 Logo">
+          <img src="/assets/img/logo-400.webp" width="400" height="133" alt="">
           <span>DEVsprint <span style="color: var(--accent-orange);">2027</span></span>
         </a>
         <div class="brand-divider"></div>
         <div class="brand-mu">
-          <img src="/assets/img/mu-logo-96.webp" width="289" height="96" alt="Marwadi University Official Logo">
+          <img src="/assets/img/mu-logo-96.webp" width="289" height="96" alt="">
         </div>
       </div>
 
@@ -88,7 +89,7 @@
     <a href="#register" class="btn btn-primary" style="margin-top: 8px;">Register Now</a>
   </nav>
 
-  <main>
+  <main id="main">
     <!-- 2. HERO SECTION -->
     <section id="home" class="hero">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
@@ -185,10 +186,10 @@
           <div class="about-visual reveal" style="--delay: 0.15s;">
             <div class="inst-logos">
               <div class="inst-logo-box">
-                <img src="/assets/img/mu-logo-96.webp" width="289" height="96" loading="lazy" decoding="async" alt="Marwadi University Official Logo">
+                <img src="/assets/img/mu-logo-96.webp" width="289" height="96" loading="lazy" decoding="async" alt="">
               </div>
               <div class="inst-logo-box">
-                <img src="/assets/img/ict-logo-96.webp" width="181" height="96" loading="lazy" decoding="async" alt="Department of Information and Communication Technology Official Logo">
+                <img src="/assets/img/ict-logo-96.webp" width="181" height="96" loading="lazy" decoding="async" alt="">
               </div>
             </div>
             <blockquote class="about-visual-quote">
@@ -202,6 +203,7 @@
     <!-- 4. EVENT HIGHLIGHTS -->
     <section class="highlights-section" aria-label="Event Highlights">
       <div class="container">
+        <h2 class="visually-hidden">Event Highlights</h2>
         <div class="stats-grid">
           <div class="stat-card reveal">
             <div class="stat-val" data-count="36" data-suffix="">0</div>
@@ -466,44 +468,44 @@
 
         <div class="faq-list" id="faqList">
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false"><span>What is DevSprint?</span><i class="icon" data-lucide="plus"></i></button>
-            <div class="faq-body"><div class="faq-body-inner">DevSprint Hackathon 2027 is a 36-hour hackathon hosted by the Department of Information and Communication Technology, Marwadi University, where students build technology-driven solutions for real-world problems.</div></div>
+            <button type="button" class="faq-btn" id="faq-btn-1" aria-expanded="false" aria-controls="faq-body-1"><span>What is DevSprint?</span><i class="icon" data-lucide="plus"></i></button>
+            <div class="faq-body" id="faq-body-1" role="region" aria-labelledby="faq-btn-1"><div class="faq-body-inner">DevSprint Hackathon 2027 is a 36-hour hackathon hosted by the Department of Information and Communication Technology, Marwadi University, where students build technology-driven solutions for real-world problems.</div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false"><span>Who can participate?</span><i class="icon" data-lucide="plus"></i></button>
-            <div class="faq-body"><div class="faq-body-inner">Students, developers, designers, and innovators interested in building technology-driven solutions can participate by registering as a team for Round 01.</div></div>
+            <button type="button" class="faq-btn" id="faq-btn-2" aria-expanded="false" aria-controls="faq-body-2"><span>Who can participate?</span><i class="icon" data-lucide="plus"></i></button>
+            <div class="faq-body" id="faq-body-2" role="region" aria-labelledby="faq-btn-2"><div class="faq-body-inner">Students, developers, designers, and innovators interested in building technology-driven solutions can participate by registering as a team for Round 01.</div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false"><span>What is the maximum team size?</span><i class="icon" data-lucide="plus"></i></button>
-            <div class="faq-body"><div class="faq-body-inner">Teams can consist of 1 to 4 participants.</div></div>
+            <button type="button" class="faq-btn" id="faq-btn-3" aria-expanded="false" aria-controls="faq-body-3"><span>What is the maximum team size?</span><i class="icon" data-lucide="plus"></i></button>
+            <div class="faq-body" id="faq-body-3" role="region" aria-labelledby="faq-btn-3"><div class="faq-body-inner">Teams can consist of 1 to 4 participants.</div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false"><span>What are the technical domains?</span><i class="icon" data-lucide="plus"></i></button>
-            <div class="faq-body"><div class="faq-body-inner">The four technical domains are Artificial Intelligence (AI), Software Development (Web &amp; Mobile Applications), Internet of Things (IoT), and Cybersecurity.</div></div>
+            <button type="button" class="faq-btn" id="faq-btn-4" aria-expanded="false" aria-controls="faq-body-4"><span>What are the technical domains?</span><i class="icon" data-lucide="plus"></i></button>
+            <div class="faq-body" id="faq-body-4" role="region" aria-labelledby="faq-btn-4"><div class="faq-body-inner">The four technical domains are Artificial Intelligence (AI), Software Development (Web &amp; Mobile Applications), Internet of Things (IoT), and Cybersecurity.</div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false"><span>What are the impact tracks?</span><i class="icon" data-lucide="plus"></i></button>
-            <div class="faq-body"><div class="faq-body-inner">The six societal impact tracks are Education, Women's Safety, Sports &amp; Fitness, Environment, Finance, and Healthcare.</div></div>
+            <button type="button" class="faq-btn" id="faq-btn-5" aria-expanded="false" aria-controls="faq-body-5"><span>What are the impact tracks?</span><i class="icon" data-lucide="plus"></i></button>
+            <div class="faq-body" id="faq-body-5" role="region" aria-labelledby="faq-btn-5"><div class="faq-body-inner">The six societal impact tracks are Education, Women's Safety, Sports &amp; Fitness, Environment, Finance, and Healthcare.</div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false"><span>What are the three rounds?</span><i class="icon" data-lucide="plus"></i></button>
-            <div class="faq-body"><div class="faq-body-inner">Round 01 (26 Jan 2027): Online MCQ assessment (10 questions, 15 minutes; top 200 advance). Round 02 (9 Feb 2027): Ideation &amp; Architecture Evaluation via a six-slide presentation (top 120 participants advance). Round 03 (19–20 Feb 2027): 36-hour offline Grand Finale at Marwadi University Campus.</div></div>
+            <button type="button" class="faq-btn" id="faq-btn-6" aria-expanded="false" aria-controls="faq-body-6"><span>What are the three rounds?</span><i class="icon" data-lucide="plus"></i></button>
+            <div class="faq-body" id="faq-body-6" role="region" aria-labelledby="faq-btn-6"><div class="faq-body-inner">Round 01 (26 Jan 2027): Online MCQ assessment (10 questions, 15 minutes; top 200 advance). Round 02 (9 Feb 2027): Ideation &amp; Architecture Evaluation via a six-slide presentation (top 120 participants advance). Round 03 (19–20 Feb 2027): 36-hour offline Grand Finale at Marwadi University Campus.</div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false"><span>What is the registration fee?</span><i class="icon" data-lucide="plus"></i></button>
-            <div class="faq-body"><div class="faq-body-inner">The initial online assessment fee is ₹100 per team. Qualified finalists pay ₹500 per participant for the offline Grand Finale.</div></div>
+            <button type="button" class="faq-btn" id="faq-btn-7" aria-expanded="false" aria-controls="faq-body-7"><span>What is the registration fee?</span><i class="icon" data-lucide="plus"></i></button>
+            <div class="faq-body" id="faq-body-7" role="region" aria-labelledby="faq-btn-7"><div class="faq-body-inner">The initial online assessment fee is ₹100 per team. Qualified finalists pay ₹500 per participant for the offline Grand Finale.</div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false"><span>What happens during the grand finale?</span><i class="icon" data-lucide="plus"></i></button>
-            <div class="faq-body"><div class="faq-body-inner">Finalists participate in a 36-hour offline hackathon at Marwadi University Campus featuring prototype development, mentorship sessions, technical discussions, jury evaluations, final presentations, and the awards ceremony.</div></div>
+            <button type="button" class="faq-btn" id="faq-btn-8" aria-expanded="false" aria-controls="faq-body-8"><span>What happens during the grand finale?</span><i class="icon" data-lucide="plus"></i></button>
+            <div class="faq-body" id="faq-body-8" role="region" aria-labelledby="faq-btn-8"><div class="faq-body-inner">Finalists participate in a 36-hour offline hackathon at Marwadi University Campus featuring prototype development, mentorship sessions, technical discussions, jury evaluations, final presentations, and the awards ceremony.</div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false"><span>What is the prize pool?</span><i class="icon" data-lucide="plus"></i></button>
-            <div class="faq-body"><div class="faq-body-inner">The total prize pool is ₹1,50,000. Each of the six tracks awards ₹10,000 (First), ₹7,500 (Second), and ₹5,000 (Third), alongside the Best Innovation Award (₹7,500) and Best Girl Team Award (₹7,500).</div></div>
+            <button type="button" class="faq-btn" id="faq-btn-9" aria-expanded="false" aria-controls="faq-body-9"><span>What is the prize pool?</span><i class="icon" data-lucide="plus"></i></button>
+            <div class="faq-body" id="faq-body-9" role="region" aria-labelledby="faq-btn-9"><div class="faq-body-inner">The total prize pool is ₹1,50,000. Each of the six tracks awards ₹10,000 (First), ₹7,500 (Second), and ₹5,000 (Third), alongside the Best Innovation Award (₹7,500) and Best Girl Team Award (₹7,500).</div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn" aria-expanded="false"><span>How is the evaluation conducted?</span><i class="icon" data-lucide="plus"></i></button>
-            <div class="faq-body"><div class="faq-body-inner">Round 01 is evaluated via an online MCQ assessment. Round 02 evaluates your six-slide presentation on solution clarity, technical architecture, innovation, and feasibility. Round 03 is evaluated by a jury based on your working prototype and final presentation.</div></div>
+            <button type="button" class="faq-btn" id="faq-btn-10" aria-expanded="false" aria-controls="faq-body-10"><span>How is the evaluation conducted?</span><i class="icon" data-lucide="plus"></i></button>
+            <div class="faq-body" id="faq-body-10" role="region" aria-labelledby="faq-btn-10"><div class="faq-body-inner">Round 01 is evaluated via an online MCQ assessment. Round 02 evaluates your six-slide presentation on solution clarity, technical architecture, innovation, and feasibility. Round 03 is evaluated by a jury based on your working prototype and final presentation.</div></div>
           </div>
         </div>
       </div>
@@ -570,9 +572,9 @@
       <div class="footer-top">
         <div>
           <div class="footer-logos">
-            <img src="/assets/img/logo-400.webp" width="400" height="133" loading="lazy" alt="DevSprint 2027 Logo" class="ds-logo">
-            <div class="inst-pill"><img src="/assets/img/mu-logo-96.webp" width="289" height="96" loading="lazy" alt="Marwadi University Logo"></div>
-            <div class="inst-pill"><img src="/assets/img/ict-logo-96.webp" width="181" height="96" loading="lazy" alt="ICT Department Logo"></div>
+            <img src="/assets/img/logo-400.webp" width="400" height="133" loading="lazy" alt="" class="ds-logo">
+            <div class="inst-pill"><img src="/assets/img/mu-logo-96.webp" width="289" height="96" loading="lazy" alt=""></div>
+            <div class="inst-pill"><img src="/assets/img/ict-logo-96.webp" width="181" height="96" loading="lazy" alt=""></div>
           </div>
           <p class="footer-desc">
             Hosted by the Department of Information and Communication Technology, Marwadi University.

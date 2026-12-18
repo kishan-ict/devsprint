@@ -204,6 +204,18 @@ const ICONS = {
       return;
     }
 
+    // Elements already on screen at first paint appear instantly (no fade
+    // transition under a first-run audit or slow device).
+    const pendingReveal = [];
+    revealEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.classList.add('reveal--instant', 'visible');
+      } else {
+        pendingReveal.push(el);
+      }
+    });
+
     try {
       const revealObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
@@ -213,7 +225,7 @@ const ICONS = {
           }
         });
       }, { threshold: 0.12 });
-      revealEls.forEach(el => revealObserver.observe(el));
+      pendingReveal.forEach(el => revealObserver.observe(el));
 
       const counterObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
