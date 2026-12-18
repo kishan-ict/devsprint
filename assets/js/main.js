@@ -195,21 +195,46 @@ const ICONS = {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    let w, h;
-    function resizeCanvas() {
-      w = canvas.width = canvas.offsetWidth;
-      h = canvas.height = canvas.offsetHeight;
+
+    let w = 0, h = 0, dpr = 1;
+    let rafId = null;
+    let running = false;
+    let heroVisible = true;
+    let nodes = [];
+
+    function clampNodes() {
+      if (!w || !h) return;
+      for (const n of nodes) {
+        if (n.x < 0) { n.x = 0; if (n.vx < 0) n.vx *= -1; }
+        else if (n.x > w) { n.x = w; if (n.vx > 0) n.vx *= -1; }
+        if (n.y < 0) { n.y = 0; if (n.vy < 0) n.vy *= -1; }
+        else if (n.y > h) { n.y = h; if (n.vy > 0) n.vy *= -1; }
+      }
     }
-    window.addEventListener('resize', resizeCanvas);
+
+    function resizeCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.offsetWidth;
+      h = canvas.offsetHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      clampNodes();
+    }
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      if (prefersReducedMotion) drawHeroBg();
+    });
     resizeCanvas();
 
-    const nodes = Array.from({ length: 28 }, () => ({
+    nodes = Array.from({ length: 28 }, () => ({
       x: Math.random() * (w || 1200),
       y: Math.random() * (h || 800),
       vx: (Math.random() - 0.5) * 0.35,
       vy: (Math.random() - 0.5) * 0.35,
       r: Math.random() * 1.8 + 1
     }));
+    clampNodes();
 
     function drawHeroBg() {
       ctx.clearRect(0, 0, w, h);
@@ -242,9 +267,46 @@ const ICONS = {
           }
         }
       }
-      if (!prefersReducedMotion) requestAnimationFrame(drawHeroBg);
     }
-    drawHeroBg();
+
+    function frame() {
+      drawHeroBg();
+      rafId = running ? window.requestAnimationFrame(frame) : null;
+    }
+
+    function start() {
+      if (prefersReducedMotion || running) return;
+      if (!heroVisible || document.hidden) return;
+      running = true;
+      rafId = window.requestAnimationFrame(frame);
+    }
+
+    function stop() {
+      running = false;
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    if (prefersReducedMotion) {
+      drawHeroBg();
+      return;
+    }
+
+    const heroSection = canvas.parentElement;
+    if (heroSection && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        heroVisible = entries.some((entry) => entry.isIntersecting);
+        if (heroVisible) start(); else stop();
+      }).observe(heroSection);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop(); else start();
+    });
+
+    start();
   }
 
   // 5 & 6. Registration Portal Button and Contact Form (integration points)
