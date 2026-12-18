@@ -297,6 +297,59 @@
   outline-offset: 2px;
 }
 
+.hero-title.kln-title {
+  --kln-lx: -9999px;
+  --kln-ly: 0px;
+  --kln-lr: 0px;
+}
+
+.kln-title[data-lens='open'] .kln-ink {
+  -webkit-mask-image: radial-gradient(circle var(--kln-lr) at var(--kln-lx) var(--kln-ly), transparent 97%, #000 98.5%);
+  mask-image: radial-gradient(circle var(--kln-lr) at var(--kln-lx) var(--kln-ly), transparent 97%, #000 98.5%);
+}
+
+.kln-title[data-lens='open'] .kln-heat {
+  visibility: visible;
+  color: transparent;
+  background-image: radial-gradient(
+    circle var(--kln-lr) at var(--kln-lx) var(--kln-ly),
+    var(--kln-heat-4) 0%,
+    var(--kln-heat-3) 24%,
+    var(--kln-heat-2) 48%,
+    var(--kln-heat-1) 70%,
+    var(--kln-heat-0) 92%,
+    transparent 98.5%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 2px, rgb(0 0 0 / 0.6) 2px 3px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 2px, rgb(0 0 0 / 0.6) 2px 3px);
+  pointer-events: none;
+}
+
+.kln-hc {
+  display: inline-grid;
+  align-items: baseline;
+  justify-items: center;
+}
+
+.kln-hc > * {
+  grid-area: 1 / 1;
+}
+
+.kln-hc-size {
+  visibility: hidden;
+}
+
+.kln-hc-face {
+  font-family: var(--font-kln-serif);
+  font-size: 1.12em;
+  font-stretch: normal;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
 @media (max-width: 56rem) {
   .kln-copy {
     grid-template-columns: 1fr;

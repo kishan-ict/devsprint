@@ -477,10 +477,150 @@ function initHeatField(root) {
   };
 }
 
+function initThermalLens(root) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const title = root.querySelector('.kln-title');
+  if (!title) return;
+
+  const lines = Array.from(title.querySelectorAll('[data-line]'));
+  lines.forEach((line) => {
+    const heat = line.querySelector('.kln-heat');
+    if (!heat) return;
+    const text = heat.textContent || '';
+    heat.replaceChildren();
+    Array.from(text).forEach((char) => {
+      if (char === ' ') {
+        heat.append(' ');
+        return;
+      }
+      const cell = document.createElement('span');
+      cell.className = 'kln-hc';
+      const size = document.createElement('span');
+      size.className = 'kln-hc-size';
+      if (line.querySelector('.kln-px-word')) size.className += ' kln-px-word';
+      size.textContent = char;
+      const face = document.createElement('span');
+      face.className = 'kln-hc-face';
+      face.textContent = char;
+      cell.append(size, face);
+      heat.append(cell);
+    });
+  });
+
+  title.style.setProperty('--kln-lx', '-9999px');
+  title.style.setProperty('--kln-ly', '0px');
+  title.style.setProperty('--kln-lr', '0px');
+
+  const lens = { x: -9999, y: 0, r: 0 };
+  let rect = title.getBoundingClientRect();
+  let fontSize = parseFloat(getComputedStyle(title).fontSize) || 100;
+  let pointerX = -1e4;
+  let pointerY = -1e4;
+  let lineTops = lines.map((line) => line.offsetTop);
+  let raf = 0;
+  let onScreen = true;
+  let open = false;
+  let measuredAt = 0;
+
+  const measure = () => {
+    measuredAt = performance.now();
+    rect = title.getBoundingClientRect();
+    fontSize = parseFloat(getComputedStyle(title).fontSize) || 100;
+    lineTops = lines.map((line) => line.offsetTop);
+  };
+
+  const isNear = () => {
+    const margin = fontSize * 0.05;
+    return pointerX > rect.left - margin && pointerX < rect.right + margin && pointerY > rect.top - margin && pointerY < rect.bottom + margin;
+  };
+
+  const frame = () => {
+    const near = isNear();
+    let goalX = lens.x;
+    let goalY = lens.y;
+    let goalR = 0;
+
+    if (near) {
+      goalX = pointerX - rect.left;
+      goalY = pointerY - rect.top;
+      goalR = fontSize * 0.8;
+    }
+
+    if (lens.r < 1) {
+      lens.x = goalX;
+      lens.y = goalY;
+    } else {
+      lens.x += (goalX - lens.x) * 0.18;
+      lens.y += (goalY - lens.y) * 0.18;
+    }
+    lens.r += (goalR - lens.r) * 0.12;
+
+    title.style.setProperty('--kln-lx', `${lens.x.toFixed(1)}px`);
+    title.style.setProperty('--kln-ly', `${lens.y.toFixed(1)}px`);
+    title.style.setProperty('--kln-lr', `${Math.max(0, lens.r).toFixed(1)}px`);
+    lines.forEach((line, i) => line.style.setProperty('--kln-ly', `${(lens.y - lineTops[i]).toFixed(1)}px`));
+
+    if ((lens.r > 0.5) !== open) {
+      open = lens.r > 0.5;
+      if (open) title.dataset.lens = 'open';
+      else delete title.dataset.lens;
+    }
+
+    raf = onScreen && (near || open) ? window.requestAnimationFrame(frame) : 0;
+  };
+
+  const wake = () => {
+    if (!raf && onScreen && isNear()) raf = window.requestAnimationFrame(frame);
+  };
+
+  const handlePointerMove = (event) => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (performance.now() - measuredAt > 400) measure();
+    wake();
+  };
+
+  const handlePointerAway = (event) => {
+    if (event.type === 'pointerout' && event.relatedTarget) return;
+    if (event.type === 'pointerup' && event.pointerType === 'mouse') return;
+    pointerX = -1e4;
+    pointerY = -1e4;
+  };
+
+  const observer = new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    wake();
+  });
+  const resizeObserver = new ResizeObserver(measure);
+
+  measure();
+  observer.observe(title);
+  resizeObserver.observe(title);
+  document.fonts?.ready.then(measure);
+  window.addEventListener('pointermove', handlePointerMove, { passive: true });
+  window.addEventListener('pointerup', handlePointerAway, { passive: true });
+  window.addEventListener('pointercancel', handlePointerAway, { passive: true });
+  document.documentElement.addEventListener('pointerout', handlePointerAway, { passive: true });
+  window.addEventListener('resize', measure);
+
+  root._initThermalLensCleanup = () => {
+    window.cancelAnimationFrame(raf);
+    observer.disconnect();
+    resizeObserver.disconnect();
+    window.removeEventListener('pointermove', handlePointerMove);
+    window.removeEventListener('pointerup', handlePointerAway);
+    window.removeEventListener('pointercancel', handlePointerAway);
+    document.documentElement.removeEventListener('pointerout', handlePointerAway);
+    window.removeEventListener('resize', measure);
+  };
+}
+
 export function initKilnHero(root) {
   if (!root) return;
   live.text = MARQUEE.text;
   live.intensity = INTENSITY.start;
   live.playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   initHeatField(root);
+  initThermalLens(root);
 }
