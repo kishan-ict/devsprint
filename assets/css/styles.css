@@ -160,6 +160,29 @@ h1, h2, h3, h4, .font-display {
   transform: translateY(-2px);
 }
 
+/* Icon system (Lucide SVGs inherit the class from the replaced <i>) */
+.icon {
+  color: var(--accent-orange);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.icon--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.icon--lg {
+  width: 22px;
+  height: 22px;
+}
+
+.card-icon .icon {
+  width: 24px;
+  height: 24px;
+}
+
 /* Scroll Reveal */
 .reveal {
   opacity: 1;
@@ -449,7 +472,7 @@ h1, h2, h3, h4, .font-display {
   color: var(--text-white);
 }
 
-.hero-meta-item i {
+.hero-meta-item .icon {
   color: var(--accent-orange);
   width: 18px;
   height: 18px;
@@ -562,7 +585,7 @@ h1, h2, h3, h4, .font-display {
   transform: translateY(-2px);
 }
 
-.pillar-item i {
+.pillar-item .icon {
   color: var(--accent-orange);
   width: 18px;
   height: 18px;
@@ -727,7 +750,7 @@ h1, h2, h3, h4, .font-display {
   margin-bottom: 36px;
 }
 
-.tracks-clarification i {
+.tracks-clarification .icon {
   color: var(--accent-orange);
   width: 16px;
   height: 16px;
@@ -815,7 +838,7 @@ h1, h2, h3, h4, .font-display {
   color: var(--text-muted);
 }
 
-.round-list li i {
+.round-list li .icon {
   color: var(--accent-orange);
   width: 16px;
   height: 16px;
@@ -969,7 +992,7 @@ h1, h2, h3, h4, .font-display {
   transform: translateY(-2px);
 }
 
-.exp-item i {
+.exp-item .icon {
   color: var(--accent-orange);
   width: 22px;
   height: 22px;
@@ -1079,7 +1102,7 @@ h1, h2, h3, h4, .font-display {
   cursor: pointer;
 }
 
-.faq-btn i {
+.faq-btn .icon {
   color: var(--accent-orange);
   width: 20px;
   height: 20px;
@@ -1087,7 +1110,7 @@ h1, h2, h3, h4, .font-display {
   transition: transform var(--transition);
 }
 
-.faq-item.open .faq-btn i {
+.faq-item.open .faq-btn .icon {
   transform: rotate(45deg);
 }
 
@@ -1159,10 +1182,8 @@ h1, h2, h3, h4, .font-display {
   color: var(--text-muted);
 }
 
-.cp-row i {
+.cp-row .icon {
   color: var(--accent-orange);
-  width: 18px;
-  height: 18px;
   flex-shrink: 0;
 }
 

@@ -1,3 +1,19 @@
+import {
+  createIcons, Activity, ArrowRight, BrainCircuit, Building2, Calendar, CheckCircle2,
+  ClipboardCheck, Code2, Compass, Cpu, ExternalLink, Globe, GraduationCap, HeartPulse,
+  Info, Landmark, Laptop2, Leaf, Lightbulb, Mail, MapPin, Menu, MessageSquareCode,
+  Network, Phone, Plus, Presentation, Puzzle, Share2, ShieldAlert, ShieldCheck,
+  Trophy, Users, Wrench
+} from 'lucide';
+
+const ICONS = {
+  Activity, ArrowRight, BrainCircuit, Building2, Calendar, CheckCircle2,
+  ClipboardCheck, Code2, Compass, Cpu, ExternalLink, Globe, GraduationCap, HeartPulse,
+  Info, Landmark, Laptop2, Leaf, Lightbulb, Mail, MapPin, Menu, MessageSquareCode,
+  Network, Phone, Plus, Presentation, Puzzle, Share2, ShieldAlert, ShieldCheck,
+  Trophy, Users, Wrench
+};
+
 (function () {
   'use strict';
 
@@ -5,8 +21,7 @@
 
   // Initialize Lucide Icons
   function initIcons() {
-    if (!window.lucide) return;
-    window.lucide.createIcons();
+    createIcons({ icons: ICONS });
   }
 
   // 1. Sticky Navbar & Active Link Highlight
