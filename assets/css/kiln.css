@@ -203,7 +203,8 @@
   flex: 0 0 auto;
 }
 
-.kln-play-icon {
+.kln-pause-icon[hidden],
+.kln-play-icon[hidden] {
   display: none;
 }
 

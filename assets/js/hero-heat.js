@@ -616,6 +616,99 @@ function initThermalLens(root) {
   };
 }
 
+function initInfoWindow(root) {
+  const windowEl = root.querySelector('.kln-window');
+  const button = root.querySelector('#kln-info-toggle');
+  const card = root.querySelector('#kln-info-body');
+  if (!windowEl || !button || !card) return;
+
+  let open = window.innerWidth >= 900;
+  let folded = 84;
+  const openWidth = Math.min(420, window.innerWidth - 24);
+
+  const measure = () => {
+    const label = button.querySelector('.kln-window-label');
+    folded = label && getComputedStyle(label).display !== 'none'
+      ? Math.ceil(label.getBoundingClientRect().width) + 60
+      : 60;
+    if (!open) {
+      windowEl.style.width = `${folded}px`;
+      windowEl.style.borderRadius = '19px';
+      card.hidden = true;
+    }
+  };
+
+  const apply = () => {
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Info.exe: hide event information' : 'Info.exe: show event information');
+    windowEl.style.width = `${open ? openWidth : folded}px`;
+    windowEl.style.borderRadius = open ? '20px' : '19px';
+    card.hidden = !open;
+    card.style.width = open ? `${Math.max(0, openWidth - 8)}px` : '0px';
+  };
+
+  const toggle = () => {
+    open = !open;
+    apply();
+  };
+
+  button.addEventListener('click', toggle);
+  document.addEventListener('pointerdown', (event) => {
+    if (open && !windowEl.contains(event.target)) {
+      open = false;
+      apply();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && open) {
+      open = false;
+      apply();
+    }
+  });
+
+  const resizeObserver = new ResizeObserver(measure);
+  resizeObserver.observe(button);
+  document.fonts?.ready.then(measure);
+  apply();
+}
+
+function initStatusPill(root) {
+  const pill = root.querySelector('.kln-status');
+  if (!pill) return;
+
+  const minus = pill.querySelector('.kln-intensity-minus');
+  const plus = pill.querySelector('.kln-intensity-plus');
+  const play = pill.querySelector('.kln-play');
+  const pauseIcon = pill.querySelector('.kln-pause-icon');
+  const playIcon = pill.querySelector('.kln-play-icon');
+
+  const update = () => {
+    if (minus) minus.disabled = live.intensity === 0;
+    if (plus) plus.disabled = live.intensity === 2;
+    if (play) play.setAttribute('aria-label', live.playing ? 'Stop the word' : 'Start the word');
+    if (pauseIcon) pauseIcon.hidden = !live.playing;
+    if (playIcon) playIcon.hidden = live.playing;
+  };
+
+  minus?.addEventListener('click', () => {
+    live.intensity = Math.max(0, live.intensity - 1);
+    update();
+    controls.draw();
+  });
+  plus?.addEventListener('click', () => {
+    live.intensity = Math.min(2, live.intensity + 1);
+    update();
+    controls.draw();
+  });
+  play?.addEventListener('click', () => {
+    live.playing = !live.playing;
+    update();
+    controls.sync();
+  });
+
+  update();
+}
+
 export function initKilnHero(root) {
   if (!root) return;
   live.text = MARQUEE.text;
@@ -623,4 +716,6 @@ export function initKilnHero(root) {
   live.playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   initHeatField(root);
   initThermalLens(root);
+  initInfoWindow(root);
+  initStatusPill(root);
 }
