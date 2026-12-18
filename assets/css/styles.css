@@ -1291,6 +1291,20 @@ textarea.form-control {
   resize: vertical;
 }
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-link {
+  color: var(--accent-orange);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .form-feedback {
   font-size: 0.86rem;
   padding: 10px 14px;
@@ -1323,7 +1337,7 @@ footer {
 
 .footer-top {
   display: grid;
-  grid-template-columns: 1.3fr 0.8fr 1fr;
+  grid-template-columns: 1.3fr 0.8fr;
   gap: 40px;
   margin-bottom: 48px;
 }

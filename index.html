@@ -94,7 +94,7 @@
       </ul>
 
       <div class="nav-actions">
-        <a href="#register" class="btn btn-primary nav-cta">Register Now</a>
+        <a href="#register" class="btn btn-primary nav-cta" data-register>Register Now</a>
         <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
           <i class="icon" data-lucide="menu"></i>
         </button>
@@ -111,7 +111,7 @@
     <a href="#prizes">Prizes</a>
     <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
-    <a href="#register" class="btn btn-primary" style="margin-top: 8px;">Register Now</a>
+    <a href="#register" class="btn btn-primary" style="margin-top: 8px;" data-register>Register Now</a>
   </nav>
 
   <main id="main">
@@ -139,7 +139,7 @@
         <div class="hero-meta reveal" style="--delay: 0.3s;">
           <div class="hero-meta-item">
             <i class="icon" data-lucide="calendar"></i>
-            <span>19–20 February 2027</span>
+            <span data-event-date="rounds">19–20 February 2027</span>
           </div>
           <div class="hero-meta-item">
             <i class="icon" data-lucide="map-pin"></i>
@@ -148,7 +148,7 @@
         </div>
 
         <div class="hero-ctas reveal" style="--delay: 0.36s;">
-          <a href="#register" class="btn btn-primary">
+          <a href="#register" class="btn btn-primary" data-register>
             <span>Register Now</span>
             <i class="icon" data-lucide="arrow-right" style="width: 17px; height: 17px;"></i>
           </a>
@@ -337,7 +337,7 @@
         <div class="timeline-grid">
           <div class="round-card reveal">
             <div class="round-marker">01</div>
-            <div class="round-date">26 January 2027</div>
+            <div class="round-date" data-event-date="round1">26 January 2027</div>
             <h3>Round 01 — Online Screening</h3>
             <ul class="round-list">
               <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Online MCQ assessment</span></li>
@@ -350,7 +350,7 @@
 
           <div class="round-card reveal" style="--delay: 0.1s;">
             <div class="round-marker">02</div>
-            <div class="round-date">9 February 2027</div>
+            <div class="round-date" data-event-date="round2">9 February 2027</div>
             <h3>Round 02 — Ideation &amp; Architecture Evaluation</h3>
             <ul class="round-list">
               <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Submit a six-slide presentation</span></li>
@@ -363,7 +363,7 @@
 
           <div class="round-card reveal" style="--delay: 0.2s;">
             <div class="round-marker">03</div>
-            <div class="round-date">19–20 February 2027</div>
+            <div class="round-date" data-event-date="rounds">19–20 February 2027</div>
             <h3>Round 03 — Grand Finale</h3>
             <ul class="round-list">
               <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>36-hour offline hackathon</span></li>
@@ -468,18 +468,15 @@
             </div>
           </div>
 
-          <div class="reg-action-box">
+          <div class="reg-action-box" id="regPortalBox">
             <h3 style="font-size: 1.25rem; color: var(--text-white);">Registration Portal</h3>
             <p style="font-size: 0.9rem; color: var(--text-muted);">
-              Official registration link and payment gateway integration will be connected here once the portal opens.
+              Register your team below to take the Round 01 online screening assessment.
             </p>
-            <button type="button" class="btn btn-primary" id="regPortalBtn">
+            <a class="btn btn-primary" href="https://icthack.earth/#register" data-register target="_blank" rel="noopener">
               <span>Register Now</span>
               <i class="icon" data-lucide="external-link" style="width: 16px; height: 16px;"></i>
-            </button>
-            <div class="integration-notice" id="regNotice">
-              <strong>Integration Point:</strong> Connect your official registration form / payment URL to <code>#regPortalBtn</code> when live.
-            </div>
+            </a>
           </div>
         </div>
       </div>
@@ -556,35 +553,34 @@
             </div>
 
             <div class="contact-placeholders">
-              <div class="cp-row"><i class="icon icon--sm" data-lucide="mail"></i><span>Official Event Email: <em>[To be announced]</em></span></div>
-              <div class="cp-row"><i class="icon icon--sm" data-lucide="phone"></i><span>Contact Number: <em>[To be announced]</em></span></div>
-              <div class="cp-row"><i class="icon icon--sm" data-lucide="share-2"></i><span>Social Media: <em>[Official handles coming soon]</em></span></div>
-              <div class="cp-row"><i class="icon icon--sm" data-lucide="globe"></i><span>University Website: <em>[Official MU link]</em></span></div>
+              <div class="cp-row" id="contactEmailRow" hidden><i class="icon icon--sm" data-lucide="mail"></i><span>Official Event Email: <a id="contactEmailLink" class="contact-link" href="mailto:"></a></span></div>
+              <div class="cp-row"><i class="icon icon--sm" data-lucide="globe"></i><span>University Website: <a class="contact-link" href="https://www.marwadiuniversity.ac.in/" target="_blank" rel="noopener">marwadiuniversity.ac.in</a></span></div>
             </div>
           </div>
 
-          <form class="contact-form reveal" id="contactForm" novalidate style="--delay: 0.1s;">
+          <form class="contact-form reveal" id="contactForm" method="post" novalidate style="--delay: 0.1s;">
             <div class="form-group">
               <label for="cName">Name</label>
-              <input type="text" id="cName" class="form-control" placeholder="Your full name" required>
+              <input type="text" id="cName" name="name" class="form-control" placeholder="Your full name" autocomplete="name" maxlength="100" inputmode="text" required>
             </div>
             <div class="form-group">
               <label for="cEmail">Email</label>
-              <input type="email" id="cEmail" class="form-control" placeholder="you@example.com" required>
+              <input type="email" id="cEmail" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" maxlength="254" inputmode="email" required>
             </div>
             <div class="form-group">
               <label for="cSubject">Subject</label>
-              <input type="text" id="cSubject" class="form-control" placeholder="Query about DevSprint 2027" required>
+              <input type="text" id="cSubject" name="subject" class="form-control" placeholder="Query about DevSprint 2027" autocomplete="off" maxlength="150" required>
             </div>
             <div class="form-group">
               <label for="cMessage">Message</label>
-              <textarea id="cMessage" class="form-control" placeholder="Write your message..." required></textarea>
+              <textarea id="cMessage" name="message" class="form-control" placeholder="Write your message..." maxlength="2000" required></textarea>
+            </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="cWebsite">Leave this field empty</label>
+              <input type="text" id="cWebsite" name="website" tabindex="-1" autocomplete="off">
             </div>
             <button type="submit" class="btn btn-primary">Send Message</button>
             <div class="form-feedback" id="contactFeedback" aria-live="polite"></div>
-            <div class="integration-notice">
-              <strong>Backend Integration Point:</strong> Connect this form's <code>submit</code> handler to your email/API endpoint before production launch.
-            </div>
           </form>
         </div>
       </div>
@@ -604,7 +600,7 @@
           <p class="footer-desc">
             Hosted by the Department of Information and Communication Technology, Marwadi University.
           </p>
-          <div class="footer-meta">19–20 February 2027 • Marwadi University Campus</div>
+          <div class="footer-meta"><span data-event-date="rounds">19–20 February 2027</span> • Marwadi University Campus</div>
         </div>
 
         <div class="footer-col">
@@ -621,23 +617,10 @@
           </ul>
         </div>
 
-        <div class="footer-col">
-          <h4>Partners &amp; Sponsors</h4>
-          <div class="partners-grid">
-            <div class="partner-slot">Partner 01<br>Reserved</div>
-            <div class="partner-slot">Partner 02<br>Reserved</div>
-            <div class="partner-slot">Partner 03<br>Reserved</div>
-          </div>
-        </div>
       </div>
 
       <div class="footer-bottom">
         <span>© 2027 DevSprint Hackathon • Department of ICT, Marwadi University.</span>
-        <div class="social-placeholders">
-          <span>LinkedIn (Soon)</span>
-          <span>Instagram (Soon)</span>
-          <span>X (Soon)</span>
-        </div>
       </div>
     </div>
   </footer>

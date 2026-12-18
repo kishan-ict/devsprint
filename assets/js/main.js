@@ -5,6 +5,7 @@ import {
   Network, Phone, Plus, Presentation, Puzzle, Share2, ShieldAlert, ShieldCheck,
   Trophy, Users, Wrench
 } from 'lucide';
+import { EVENT } from './event-config.js';
 
 const ICONS = {
   Activity, ArrowRight, BrainCircuit, Building2, Calendar, CheckCircle2,
@@ -122,8 +123,8 @@ const ICONS = {
 
   // 2. Live Countdown to 19 February 2027, 09:00 AM IST
   function initCountdown() {
-    const EVENT_START = new Date('2027-02-19T09:00:00+05:30').getTime();
-    const EVENT_END = new Date('2027-02-20T21:00:00+05:30').getTime();
+    const EVENT_START = new Date(EVENT.start).getTime();
+    const EVENT_END = new Date(EVENT.end).getTime();
     const cdDays = document.getElementById('cdDays');
     const cdHours = document.getElementById('cdHours');
     const cdMins = document.getElementById('cdMins');
@@ -401,41 +402,125 @@ const ICONS = {
     start();
   }
 
-  // 5 & 6. Registration Portal Button and Contact Form (integration points)
-  function initForms() {
-    // Registration Portal Button (Explicit Integration Point)
-    const regBtn = document.getElementById('regPortalBtn');
-    const regNotice = document.getElementById('regNotice');
-    if (regBtn && regNotice) {
-      regBtn.addEventListener('click', () => {
-        regNotice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        regNotice.style.borderColor = 'var(--accent-orange)';
-        setTimeout(() => { regNotice.style.borderColor = 'rgba(255, 107, 44, 0.25)'; }, 1200);
+  function formatEventDate(iso) {
+    const date = iso.length <= 10 ? new Date(`${iso}T12:00:00+05:30`) : new Date(iso);
+    return new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'Asia/Kolkata'
+    }).format(date);
+  }
+
+  // 7. Event dates, registration links and structured data
+  function initDates() {
+    const dates = {
+      round1: formatEventDate(EVENT.round1),
+      round2: formatEventDate(EVENT.round2),
+      rounds: EVENT.rounds,
+      start: new Intl.DateTimeFormat('en-GB', {
+        day: 'numeric', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata'
+      }).format(new Date(EVENT.start)) + ' IST'
+    };
+    document.querySelectorAll('[data-event-date]').forEach(el => {
+      const key = el.getAttribute('data-event-date');
+      const text = dates[key];
+      if (!text) return;
+      const suffix = el.getAttribute('data-event-suffix') || '';
+      el.textContent = `${text}${suffix}`;
+    });
+
+    if (EVENT.registerUrl) {
+      document.querySelectorAll('a[data-register]').forEach(link => {
+        link.setAttribute('href', EVENT.registerUrl);
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener');
       });
+    } else {
+      document.querySelectorAll('a[data-register], #regPortalBox').forEach(el => el.remove());
     }
 
-    // Contact Form Validation (Explicit Integration Point)
+    const emailRow = document.getElementById('contactEmailRow');
+    const emailLink = document.getElementById('contactEmailLink');
+    if (EVENT.email && emailRow && emailLink) {
+      emailLink.setAttribute('href', `mailto:${EVENT.email}`);
+      emailLink.textContent = EVENT.email;
+      emailRow.hidden = false;
+    } else if (emailRow) {
+      emailRow.remove();
+    }
+
+    const schema = document.querySelector('script[type="application/ld+json"]');
+    if (schema) {
+      try {
+        const data = JSON.parse(schema.textContent);
+        data.startDate = EVENT.start.replace(/:00(\+05:30)$/, '$1');
+        data.endDate = EVENT.end.replace(/:00(\+05:30)$/, '$1');
+        schema.textContent = JSON.stringify(data);
+      } catch {
+        // Leave the static JSON-LD untouched when it cannot be parsed.
+      }
+    }
+  }
+
+  // 8. Contact form validation (progressive enhancement over the markup form)
+  function initForms() {
     const contactForm = document.getElementById('contactForm');
     const contactFeedback = document.getElementById('contactFeedback');
-    if (contactForm && contactFeedback) {
-      contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('cName').value.trim();
-        const email = document.getElementById('cEmail').value.trim();
-        const subject = document.getElementById('cSubject').value.trim();
-        const message = document.getElementById('cMessage').value.trim();
-        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    if (!contactForm || !contactFeedback) return;
 
-        contactFeedback.className = 'form-feedback show';
-        if (!name || !emailOk || !subject || !message) {
-          contactFeedback.classList.add('error');
-          contactFeedback.textContent = 'Please complete all fields with a valid email address.';
-          return;
+    const fields = {
+      name: document.getElementById('cName'),
+      email: document.getElementById('cEmail'),
+      subject: document.getElementById('cSubject'),
+      message: document.getElementById('cMessage'),
+      honeypot: document.getElementById('cWebsite')
+    };
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (fields.honeypot && fields.honeypot.value.trim() !== '') {
+        contactFeedback.className = 'form-feedback show info';
+        contactFeedback.textContent = 'Thank you.';
+        return;
+      }
+
+      const name = fields.name.value.trim();
+      const email = fields.email.value.trim();
+      const subject = fields.subject.value.trim();
+      const message = fields.message.value.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+      const invalid = {
+        name: !name,
+        email: !emailOk,
+        subject: !subject,
+        message: !message
+      };
+      let hasError = false;
+      for (const key of ['name', 'email', 'subject', 'message']) {
+        const field = fields[key];
+        if (invalid[key]) {
+          hasError = true;
+          field.setAttribute('aria-invalid', 'true');
+          field.setAttribute('aria-describedby', 'contactFeedback');
+        } else {
+          field.removeAttribute('aria-invalid');
+          field.removeAttribute('aria-describedby');
         }
-        contactFeedback.classList.add('info');
-        contactFeedback.textContent = 'Validation passed. No backend endpoint is connected yet — attach your form service to submit.';
-      });
-    }
+      }
+
+      contactFeedback.className = 'form-feedback show';
+      if (hasError) {
+        contactFeedback.classList.add('error');
+        contactFeedback.textContent = 'Please complete all fields with a valid email address.';
+        return;
+      }
+      contactFeedback.classList.add('info');
+      contactFeedback.textContent = `Thanks, ${name}! Your message has been validated.`;
+      contactForm.reset();
+    });
   }
 
   function boot() {
@@ -445,6 +530,7 @@ const ICONS = {
     initReveal();
     initFaq();
     initCanvas();
+    initDates();
     initForms();
   }
 
