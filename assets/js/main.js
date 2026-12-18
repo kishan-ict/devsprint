@@ -27,24 +27,48 @@ const ICONS = {
   // 1. Sticky Navbar & Active Link Highlight
   function initNav() {
     const navbar = document.getElementById('navbar');
-    const navLinks = document.querySelectorAll('.nav-links a');
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
     if (!navbar || !navLinks.length) return;
-    const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const navIds = new Set(navLinks.map(a => (a.getAttribute('href') || '').slice(1)));
+    const sections = Array.from(document.querySelectorAll('section[id]'));
+    let offsets = [];
+
+    function measureSections() {
+      offsets = sections.map(sec => ({ id: sec.id, top: sec.offsetTop }));
+    }
 
     function updateNav() {
       navbar.classList.toggle('scrolled', window.scrollY > 30);
       const scrollPos = window.scrollY + 120;
       let currentId = 'home';
-      for (const sec of sections) {
-        if (sec.offsetTop <= scrollPos) {
-          currentId = sec.id;
-        }
+      for (const { id, top } of offsets) {
+        if (top <= scrollPos) currentId = id;
+      }
+      let navId = null;
+      for (const { id, top } of offsets) {
+        if (top > scrollPos) break;
+        if (navIds.has(id)) navId = id;
       }
       navLinks.forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+        a.classList.toggle('active', a.getAttribute('href') === '#' + (navId || currentId));
+      });
+      const cta = document.querySelector('.nav-cta');
+      if (cta) cta.classList.toggle('active', currentId === 'register');
+    }
+
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        updateNav();
+        ticking = false;
       });
     }
-    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => { measureSections(); updateNav(); });
+    window.addEventListener('load', () => { measureSections(); updateNav(); });
+    measureSections();
     updateNav();
 
     // Mobile Menu Toggle
@@ -72,16 +96,23 @@ const ICONS = {
     const cdMins = document.getElementById('cdMins');
     const cdSecs = document.getElementById('cdSecs');
     const cdStatus = document.getElementById('cdStatus');
-    if (!cdDays || !cdHours || !cdMins || !cdSecs || !cdStatus) return;
+    const cdGrid = document.getElementById('cdGrid');
+    if (!cdDays || !cdHours || !cdMins || !cdSecs || !cdStatus || !cdGrid) return;
+
+    let intervalId = null;
+    let finished = false;
 
     function updateCountdown() {
       const now = Date.now();
       if (now >= EVENT_END) {
-        cdDays.textContent = '00';
-        cdHours.textContent = '00';
-        cdMins.textContent = '00';
-        cdSecs.textContent = '00';
+        finished = true;
+        stopTicking();
         cdStatus.textContent = 'EVENT CONCLUDED';
+        cdGrid.innerHTML = '';
+        const msg = document.createElement('div');
+        msg.className = 'cd-concluded';
+        msg.textContent = 'Hackathon concluded — thanks to everyone who joined.';
+        cdGrid.appendChild(msg);
         return;
       }
       if (now >= EVENT_START) {
@@ -102,8 +133,27 @@ const ICONS = {
       cdMins.textContent = String(m).padStart(2, '0');
       cdSecs.textContent = String(s).padStart(2, '0');
     }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+
+    function startTicking() {
+      if (finished || intervalId !== null) return;
+      updateCountdown();
+      if (finished) return;
+      intervalId = window.setInterval(updateCountdown, 1000);
+    }
+
+    function stopTicking() {
+      if (intervalId !== null) {
+        window.clearInterval(intervalId);
+        intervalId = null;
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopTicking();
+      else startTicking();
+    });
+
+    startTicking();
   }
 
   // 3. Scroll Reveal & Animated Counters
@@ -171,19 +221,16 @@ const ICONS = {
     faqButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         const item = btn.parentElement;
-        const body = item.querySelector('.faq-body');
         const isOpen = item.classList.contains('open');
 
         document.querySelectorAll('.faq-item.open').forEach(openItem => {
           openItem.classList.remove('open');
           openItem.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
-          openItem.querySelector('.faq-body').style.maxHeight = null;
         });
 
         if (!isOpen) {
           item.classList.add('open');
           btn.setAttribute('aria-expanded', 'true');
-          body.style.maxHeight = body.scrollHeight + 'px';
         }
       });
     });

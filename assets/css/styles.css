@@ -545,6 +545,14 @@ h1, h2, h3, h4, .font-display {
   margin-top: 4px;
 }
 
+.cd-concluded {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-white);
+  line-height: 1.4;
+}
+
 /* ============ 3. ABOUT SECTION ============ */
 .about-grid {
   display: grid;
@@ -1115,9 +1123,17 @@ h1, h2, h3, h4, .font-display {
 }
 
 .faq-body {
-  max-height: 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.faq-body > .faq-body-inner {
   overflow: hidden;
-  transition: max-height 0.35s ease;
+}
+
+.faq-item.open .faq-body {
+  grid-template-rows: 1fr;
 }
 
 .faq-body-inner {
