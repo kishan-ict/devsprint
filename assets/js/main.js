@@ -37,8 +37,19 @@ const ICONS = {
       offsets = sections.map(sec => ({ id: sec.id, top: sec.offsetTop }));
     }
 
+    const root = document.documentElement;
+    let navScrolled = null;
+    function syncNavHeight() {
+      root.style.setProperty('--nav-height', `${navbar.getBoundingClientRect().height}px`);
+    }
+
     function updateNav() {
-      navbar.classList.toggle('scrolled', window.scrollY > 30);
+      const scrolled = window.scrollY > 30;
+      if (scrolled !== navScrolled) {
+        navScrolled = scrolled;
+        navbar.classList.toggle('scrolled', scrolled);
+        syncNavHeight();
+      }
       const scrollPos = window.scrollY + 120;
       let currentId = 'home';
       for (const { id, top } of offsets) {
@@ -65,9 +76,11 @@ const ICONS = {
         ticking = false;
       });
     }
+    syncNavHeight();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => { measureSections(); updateNav(); });
-    window.addEventListener('load', () => { measureSections(); updateNav(); });
+    window.addEventListener('resize', () => { measureSections(); updateNav(); syncNavHeight(); });
+    window.addEventListener('load', () => { measureSections(); updateNav(); syncNavHeight(); });
+    navbar.addEventListener('transitionend', syncNavHeight);
     measureSections();
     updateNav();
 
@@ -75,15 +88,35 @@ const ICONS = {
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
     if (!hamburger || !mobileMenu) return;
+
+    function openMenu() {
+      mobileMenu.removeAttribute('inert');
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMenu({ restoreFocus = true } = {}) {
+      if (!mobileMenu.classList.contains('open')) return;
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('inert', '');
+      if (restoreFocus) hamburger.focus();
+    }
+
     hamburger.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('open');
-      hamburger.setAttribute('aria-expanded', String(isOpen));
+      if (mobileMenu.classList.contains('open')) closeMenu();
+      else openMenu();
     });
     mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', () => closeMenu({ restoreFocus: false }));
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMenu();
+    });
+    document.addEventListener('click', event => {
+      if (!mobileMenu.classList.contains('open')) return;
+      if (mobileMenu.contains(event.target) || hamburger.contains(event.target)) return;
+      closeMenu({ restoreFocus: false });
     });
   }
 
