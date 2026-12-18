@@ -1,0 +1,78 @@
+/* Kiln hero foundation — component-scoped tokens, fallback metrics and utilities.
+ * Kiln classes are prefixed kln- so nothing collides with the site's own styles.
+ * Loaded through styles.css so the build still emits a single hashed stylesheet. */
+
+/**
+ * Stand-ins shown until the web fonts land: Arial scaled to each face's measured width and line metrics,
+ * so text takes the same room either way and nothing moves when the real font swaps in.
+ */
+@font-face {
+  font-family: "Kln Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 81.3%;
+  ascent-override: 108.2%;
+  descent-override: 25.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Kln Handjet Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 56.4%;
+  ascent-override: 156%;
+  descent-override: 42.6%;
+  line-gap-override: 0%;
+}
+
+/* Palette mapped from the kiln reference onto the DevSprint tokens */
+.kln-root {
+  --color-kln-page: var(--color-paper);
+  --color-kln-grid: color-mix(in oklab, var(--color-ink) 88%, var(--color-paper));
+  --color-kln-chrome: var(--color-paper-2);
+  --color-kln-chrome-hi: color-mix(in oklab, var(--color-paper-2) 88%, var(--color-ink));
+  --color-kln-card: var(--color-paper);
+  --color-kln-ink: var(--color-ink);
+  --color-kln-body: var(--color-ink-2);
+  --color-kln-muted: var(--color-muted);
+  --color-kln-line: var(--color-rule);
+  --color-kln-line-box: var(--color-rule);
+
+  /* Heat ramp, cool → hot (thresholds 0.3 / 0.44 / 0.6 / 0.76 / 0.9 in the engine) */
+  --kln-heat-0: #4a2f24;
+  --kln-heat-1: #8a4423;
+  --kln-heat-2: #ff6b2c;
+  --kln-heat-3: #ff9a5c;
+  --kln-heat-4: #ffe3d0;
+
+  --font-kln-display: "Archivo", "Kln Archivo Fallback", var(--font-display);
+  --font-kln-sans: var(--font-body);
+  --font-kln-mono: var(--font-mono);
+  --font-kln-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-kln-pixel: "Handjet", "Kln Handjet Fallback", var(--font-kln-mono);
+}
+
+/* Standard visually-hidden utility (the site has none under this name) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* The crawl line is written twice, so sliding by half its width plus one gap lands where it started */
+@keyframes kln-crawl {
+  to {
+    transform: translateX(calc(-50% - 1.25em));
+  }
+}
+
+.kln-crawl {
+  display: inline-flex;
+  gap: 2.5em;
+  animation: kln-crawl var(--kln-lap, 32s) linear infinite;
+}
