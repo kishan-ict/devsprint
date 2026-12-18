@@ -114,8 +114,7 @@
 
   <main id="main">
     <section id="home" class="hero">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="container hero-inner">
+      <div class="container kln-root">
         <div class="hero-ticker">
           <span class="ticker-seg ticker-live"><span class="ticker-dot" aria-hidden="true"></span>[ Registrations Open ]</span>
           <span class="ticker-seg" aria-hidden="true">·</span>
@@ -124,59 +123,85 @@
           <span class="ticker-seg">₹1,50,000 Prize Pool</span>
         </div>
 
-        <h1 class="hero-title">DevSprint 2027</h1>
-
-        <div class="hero-main">
-          <p class="hero-motto">Innovate. Build. Impact.</p>
-          <p class="hero-desc">
-            A 36-hour hackathon where innovative minds come together to transform ideas into meaningful solutions through technology.
-          </p>
-          <div class="hero-ctas">
-            <a href="#register" class="btn btn-primary" data-register>
-              <span>Register Now</span>
-              <i class="icon" data-lucide="arrow-right"></i>
-            </a>
-            <a href="#about" class="btn btn-frame">
-              <span>Explore Event</span>
-            </a>
+        <div class="kln-row">
+          <div class="kln-slot" id="kln-info-slot">
+            <div class="kln-window">
+              <button type="button" class="kln-window-bar" id="kln-info-toggle" aria-label="Info.exe: toggle event information" aria-expanded="true" aria-controls="kln-info-body">
+                <svg class="kln-mark" aria-hidden="true" width="14" height="14" viewBox="0 0 5 5" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="5"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="2"/></svg>
+                <span class="kln-window-label">Info.exe</span>
+                <svg class="kln-eye-open" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <div class="kln-window-card" id="kln-info-body">
+                <strong>DevSprint 2027</strong> is a 36-hour offline hackathon hosted by the Department of ICT, Marwadi University. Teams of 1 to 4 build working prototypes under real-world constraints.
+              </div>
+            </div>
           </div>
-          <div class="hero-meta">
-            <div class="hero-meta-item">
-              <i class="icon" data-lucide="calendar"></i>
-              <span data-event-date="rounds">19 and 20 February 2027</span>
+
+          <div class="kln-status">
+            <button type="button" class="kln-round-key kln-intensity-minus" aria-label="Decrease heat intensity"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="kln-round-key kln-play" aria-label="Pause animation"><svg class="kln-pause-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><svg class="kln-play-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>
+            <div class="kln-readout" aria-hidden="true">
+              <p class="kln-crawl">
+                <span>36-HOUR OFFLINE SPRINT · ₹1,50,000 PRIZE POOL</span>
+                <span>36-HOUR OFFLINE SPRINT · ₹1,50,000 PRIZE POOL</span>
+              </p>
             </div>
-            <div class="hero-meta-item">
-              <i class="icon" data-lucide="map-pin"></i>
-              <span>Marwadi University Campus</span>
-            </div>
+            <button type="button" class="kln-round-key kln-intensity-plus" aria-label="Increase heat intensity"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
           </div>
         </div>
 
-        <aside class="countdown-box" aria-label="Grand Finale Countdown">
-          <div class="countdown-header">
-            <span class="countdown-title">T-Minus to Grand Finale</span>
-            <span class="countdown-status" id="cdStatus">19 Feb 2027, 9:00 AM IST</span>
+        <div class="kln-panel">
+          <canvas id="hero-canvas" class="kln-field" aria-hidden="true"></canvas>
+          <div class="kln-copy">
+            <div class="kln-copy-left">
+              <h1 class="hero-title kln-title">
+                <span class="sr-only">DevSprint 2027</span>
+                <span class="kln-title-line" data-line aria-hidden="true"><span class="kln-ink">DEVSPRINT</span><span class="kln-heat">DEVSPRINT</span></span>
+                <span class="kln-title-line" data-line aria-hidden="true"><span class="kln-px-word"><span class="kln-ink">2027</span><span class="kln-heat">2027</span></span></span>
+              </h1>
+
+              <div class="hero-main">
+                <p class="hero-motto">Innovate. Build. Impact.</p>
+                <p class="hero-desc">
+                  A 36-hour hackathon where innovative minds come together to transform ideas into meaningful solutions through technology.
+                </p>
+                <div class="hero-ctas">
+                  <a href="#register" class="btn btn-primary" data-register>
+                    <span>Register Now</span>
+                    <i class="icon" data-lucide="arrow-right"></i>
+                  </a>
+                  <a href="#about" class="btn btn-frame">
+                    <span>Explore Event</span>
+                  </a>
+                </div>
+                <div class="hero-meta">
+                  <div class="hero-meta-item">
+                    <i class="icon" data-lucide="calendar"></i>
+                    <span data-event-date="rounds">19 and 20 February 2027</span>
+                  </div>
+                  <div class="hero-meta-item">
+                    <i class="icon" data-lucide="map-pin"></i>
+                    <span>Marwadi University Campus</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="countdown-box" aria-label="Grand Finale Countdown">
+              <div class="countdown-header">
+                <span class="countdown-title">T-Minus to Grand Finale</span>
+                <span class="countdown-status" id="cdStatus">19 Feb 2027, 9:00 AM IST</span>
+              </div>
+              <div class="countdown-grid" id="cdGrid">
+                <div class="cd-item"><div class="cd-val" id="cdDays">00</div><div class="cd-lbl">Days</div></div>
+                <div class="cd-item"><div class="cd-val" id="cdHours">00</div><div class="cd-lbl">Hours</div></div>
+                <div class="cd-item"><div class="cd-val" id="cdMins">00</div><div class="cd-lbl">Minutes</div></div>
+                <div class="cd-item"><div class="cd-val" id="cdSecs">00</div><div class="cd-lbl">Seconds</div></div>
+              </div>
+              <div class="cd-spec">Team Size: 1–4 · Entry: ₹100 · Mode: On-Campus</div>
+            </aside>
           </div>
-          <div class="countdown-grid" id="cdGrid">
-            <div class="cd-item">
-              <div class="cd-val" id="cdDays">00</div>
-              <div class="cd-lbl">Days</div>
-            </div>
-            <div class="cd-item">
-              <div class="cd-val" id="cdHours">00</div>
-              <div class="cd-lbl">Hours</div>
-            </div>
-            <div class="cd-item">
-              <div class="cd-val" id="cdMins">00</div>
-              <div class="cd-lbl">Minutes</div>
-            </div>
-            <div class="cd-item">
-              <div class="cd-val" id="cdSecs">00</div>
-              <div class="cd-lbl">Seconds</div>
-            </div>
-          </div>
-          <div class="cd-spec">Team Size: 1–4 · Entry: ₹100 · Mode: On-Campus</div>
-        </aside>
+        </div>
       </div>
     </section>
 
