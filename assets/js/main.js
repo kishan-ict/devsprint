@@ -106,38 +106,47 @@
       return;
     }
 
-    const revealObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => revealObserver.observe(el));
+    try {
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => revealObserver.observe(el));
 
-    const counterObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = Number(el.dataset.count);
-        const isCurrency = el.dataset.currency === 'true';
-        const duration = 1200;
-        const start = performance.now();
+      const counterObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = Number(el.dataset.count);
+          const isCurrency = el.dataset.currency === 'true';
+          const duration = 1200;
+          const start = performance.now();
 
-        function step(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const val = Math.floor(eased * target);
-          el.textContent = isCurrency ? '₹' + val.toLocaleString('en-IN') : val;
-          if (progress < 1) requestAnimationFrame(step);
-          else el.textContent = isCurrency ? '₹' + target.toLocaleString('en-IN') : target;
-        }
-        requestAnimationFrame(step);
-        obs.unobserve(el);
-      });
-    }, { threshold: 0.35 });
-    counterEls.forEach(el => counterObserver.observe(el));
+          function step(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const val = Math.floor(eased * target);
+            el.textContent = isCurrency ? '₹' + val.toLocaleString('en-IN') : val;
+            if (progress < 1) requestAnimationFrame(step);
+            else el.textContent = isCurrency ? '₹' + target.toLocaleString('en-IN') : target;
+          }
+          requestAnimationFrame(step);
+          obs.unobserve(el);
+        });
+      }, { threshold: 0.35 });
+      counterEls.forEach(el => counterObserver.observe(el));
+    } catch {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    // Failsafe: never leave content hidden if the observers fail silently
+    setTimeout(() => {
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
+    }, 3000);
   }
 
   // 4. FAQ Accordion

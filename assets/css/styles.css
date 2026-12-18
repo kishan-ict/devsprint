@@ -61,6 +61,18 @@ a {
   margin-inline: auto;
 }
 
+.noscript-note {
+  width: min(1200px, 92%);
+  margin: 16px auto 0;
+  padding: 14px 18px;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 section {
   padding: 104px 0;
   scroll-margin-top: 72px;
@@ -150,13 +162,18 @@ h1, h2, h3, h4, .font-display {
 
 /* Scroll Reveal */
 .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 0.75, 0.25, 1);
   transition-delay: var(--delay, 0s);
 }
 
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1368,6 +1385,6 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
 }
