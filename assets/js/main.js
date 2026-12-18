@@ -6,6 +6,7 @@ import {
   Terminal, Trophy, Users, Wrench
 } from 'lucide';
 import { EVENT } from './event-config.js';
+import { initKilnHero } from './hero-heat.js';
 
 const ICONS = {
   Activity, ArrowRight, BrainCircuit, Building2, Calendar, CheckCircle2,
@@ -282,126 +283,6 @@ const ICONS = {
     });
   }
 
-  // 7. Subtle Geometric Hero Canvas
-  function initCanvas() {
-    const canvas = document.getElementById('hero-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let w = 0, h = 0, dpr = 1;
-    let rafId = null;
-    let running = false;
-    let heroVisible = true;
-    let nodes = [];
-
-    function clampNodes() {
-      if (!w || !h) return;
-      for (const n of nodes) {
-        if (n.x < 0) { n.x = 0; if (n.vx < 0) n.vx *= -1; }
-        else if (n.x > w) { n.x = w; if (n.vx > 0) n.vx *= -1; }
-        if (n.y < 0) { n.y = 0; if (n.vy < 0) n.vy *= -1; }
-        else if (n.y > h) { n.y = h; if (n.vy > 0) n.vy *= -1; }
-      }
-    }
-
-    function resizeCanvas() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = canvas.offsetWidth;
-      h = canvas.offsetHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      clampNodes();
-    }
-    window.addEventListener('resize', () => {
-      resizeCanvas();
-      if (prefersReducedMotion) drawHeroBg();
-    });
-    resizeCanvas();
-
-    nodes = Array.from({ length: 28 }, () => ({
-      x: Math.random() * (w || 1200),
-      y: Math.random() * (h || 800),
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: Math.random() * 1.8 + 1
-    }));
-    clampNodes();
-
-    function drawHeroBg() {
-      ctx.clearRect(0, 0, w, h);
-      ctx.strokeStyle = 'rgba(250, 248, 245, 0.05)';
-      ctx.lineWidth = 1;
-      const step = 64;
-      for (let x = 0; x < w; x += step) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-      }
-      for (let y = 0; y < h; y += step) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
-
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        if (!prefersReducedMotion) {
-          n.x += n.vx; n.y += n.vy;
-          if (n.x < 0 || n.x > w) n.vx *= -1;
-          if (n.y < 0 || n.y > h) n.vy *= -1;
-        }
-        ctx.fillStyle = i % 4 === 0 ? 'rgba(255, 107, 44, 0.6)' : 'rgba(250, 248, 245, 0.28)';
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const m = nodes[j];
-          const dist = Math.hypot(m.x - n.x, m.y - n.y);
-          if (dist < 140) {
-            ctx.strokeStyle = `rgba(255, 107, 44, ${0.12 * (1 - dist / 140)})`;
-            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
-          }
-        }
-      }
-    }
-
-    function frame() {
-      drawHeroBg();
-      rafId = running ? window.requestAnimationFrame(frame) : null;
-    }
-
-    function start() {
-      if (prefersReducedMotion || running) return;
-      if (!heroVisible || document.hidden) return;
-      running = true;
-      rafId = window.requestAnimationFrame(frame);
-    }
-
-    function stop() {
-      running = false;
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    }
-
-    if (prefersReducedMotion) {
-      drawHeroBg();
-      return;
-    }
-
-    const heroSection = canvas.parentElement;
-    if (heroSection && 'IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => {
-        heroVisible = entries.some((entry) => entry.isIntersecting);
-        if (heroVisible) start(); else stop();
-      }).observe(heroSection);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stop(); else start();
-    });
-
-    start();
-  }
-
   function formatEventDate(iso) {
     const date = iso.length <= 10 ? new Date(`${iso}T12:00:00+05:30`) : new Date(iso);
     return new Intl.DateTimeFormat('en-GB', {
@@ -528,7 +409,7 @@ const ICONS = {
     initCountdown();
     initReveal();
     initFaq();
-    initCanvas();
+    initKilnHero(document.querySelector('.hero'));
     initDates();
     initForms();
   }
