@@ -112,6 +112,11 @@ section {
   position: relative;
 }
 
+.section--alt {
+  background: var(--bg-surface);
+  border-block: 1px solid var(--border-subtle);
+}
+
 /* Typography */
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
@@ -216,6 +221,11 @@ h1, h2, h3, h4, .font-display {
   height: 24px;
 }
 
+.btn .icon {
+  width: 17px;
+  height: 17px;
+}
+
 /* Scroll Reveal */
 .reveal {
   opacity: 1;
@@ -237,6 +247,32 @@ h1, h2, h3, h4, .font-display {
 .js .reveal.reveal--instant {
   transition: none;
 }
+
+/* Reveal stagger delays (same 0.08s cadence per grid row) */
+.hero-content > .hero-title { --delay: 0.08s; }
+.hero-content > .hero-motto { --delay: 0.16s; }
+.hero-content > .hero-desc { --delay: 0.24s; }
+.hero-content > .hero-meta { --delay: 0.3s; }
+.hero-content > .hero-ctas { --delay: 0.36s; }
+.hero-content > .countdown-box { --delay: 0.42s; }
+.about-visual { --delay: 0.15s; }
+.stats-grid > :nth-child(2) { --delay: 0.08s; }
+.stats-grid > :nth-child(3) { --delay: 0.16s; }
+.stats-grid > :nth-child(4) { --delay: 0.24s; }
+.cards-grid-4 > :nth-child(4n+2) { --delay: 0.08s; }
+.cards-grid-4 > :nth-child(4n+3) { --delay: 0.16s; }
+.cards-grid-4 > :nth-child(4n+4) { --delay: 0.24s; }
+.cards-grid-3 > :nth-child(3n+2) { --delay: 0.08s; }
+.cards-grid-3 > :nth-child(3n+3) { --delay: 0.16s; }
+.timeline-grid > :nth-child(2) { --delay: 0.1s; }
+.timeline-grid > :nth-child(3) { --delay: 0.2s; }
+.prize-tiers > :nth-child(2) { --delay: 0.08s; }
+.prize-tiers > :nth-child(3) { --delay: 0.16s; }
+.special-awards > :nth-child(2) { --delay: 0.08s; }
+.exp-grid > :nth-child(4n+2) { --delay: 0.05s; }
+.exp-grid > :nth-child(4n+3) { --delay: 0.1s; }
+.exp-grid > :nth-child(4n+4) { --delay: 0.15s; }
+.contact-form { --delay: 0.1s; }
 
 /* ============ 1. NAVIGATION BAR ============ */
 .navbar {
@@ -298,6 +334,10 @@ h1, h2, h3, h4, .font-display {
 .brand-mu {
   display: flex;
   align-items: center;
+}
+
+.logo-accent {
+  color: var(--accent-orange);
 }
 
 .brand-mu img {
@@ -406,6 +446,10 @@ h1, h2, h3, h4, .font-display {
   color: var(--text-white);
   padding: 8px 0;
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.mobile-menu .btn {
+  margin-top: 8px;
 }
 
 /* ============ 2. HERO SECTION ============ */
@@ -631,6 +675,10 @@ h1, h2, h3, h4, .font-display {
 .pillar-item:hover {
   border-color: var(--border-orange);
   transform: translateY(-2px);
+}
+
+.pillar-item--full {
+  grid-column: 1 / -1;
 }
 
 .pillar-item .icon {
@@ -1093,6 +1141,27 @@ h1, h2, h3, h4, .font-display {
   color: var(--text-muted);
 }
 
+.reg-lead {
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.fee-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.reg-action-title {
+  font-size: 1.25rem;
+  color: var(--text-white);
+}
+
+.reg-action-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
 .reg-action-box {
   background: var(--bg-obsidian);
   border: 1px solid var(--border-subtle);
@@ -1482,4 +1551,110 @@ footer {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+}
+
+/* Compact hero: keep the countdown above the fold on narrow and short viewports */
+@media (max-width: 540px), (max-height: 700px) {
+  .hero { padding: 88px 0 40px; align-items: flex-start; }
+  .hero-badge { margin-bottom: 12px; padding: 5px 12px; font-size: 0.72rem; }
+  .hero-title { font-size: 2.2rem; margin-bottom: 8px; }
+  .hero-motto { font-size: 0.9rem; margin-bottom: 12px; }
+  .hero-desc { font-size: 0.9rem; line-height: 1.5; margin-bottom: 16px; }
+  .hero-meta { gap: 8px 20px; margin-bottom: 16px; }
+  .hero-meta-item { font-size: 0.82rem; }
+  .hero-ctas { gap: 10px; margin-bottom: 20px; }
+  .hero-ctas .btn { padding: 10px 18px; font-size: 0.82rem; }
+  .countdown-box { padding: 14px 16px; gap: 8px; }
+  .countdown-grid { flex-wrap: nowrap; gap: 8px; }
+  .cd-item { flex: 1 1 0; min-width: 0; padding: 8px 10px; }
+  .cd-val { font-size: 1.5rem; }
+  .cd-lbl { font-size: 0.62rem; letter-spacing: 0.08em; }
+}
+
+/* Print: plain black-on-white handout with visible link URLs */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  :root {
+    --bg-obsidian: #fff;
+    --bg-graphite: #fff;
+    --bg-surface: #fff;
+    --text-white: #000;
+    --text-muted: #333;
+    --border-subtle: #ccc;
+    --border-orange: #777;
+    --accent-orange: #000;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  #navbar,
+  .mobile-menu,
+  #hero-canvas,
+  .hero-glow,
+  .skip-link,
+  .btn,
+  .noscript-note,
+  .faq-btn .icon {
+    display: none !important;
+  }
+
+  section,
+  footer,
+  .feature-card,
+  .stat-card,
+  .round-card,
+  .prize-card,
+  .special-card,
+  .prize-hero-card,
+  .countdown-box,
+  .cd-item,
+  .exp-item,
+  .org-card,
+  .reg-container,
+  .reg-action-box,
+  .fee-box,
+  .tracks-clarification,
+  .faq-item,
+  .about-visual-quote,
+  .pillar-item {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #ccc !important;
+    box-shadow: none !important;
+  }
+
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 24px 0;
+    align-items: flex-start;
+  }
+
+  section {
+    padding: 24px 0;
+    break-inside: avoid;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #333;
+    word-break: break-all;
+  }
 }
