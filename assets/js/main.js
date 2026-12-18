@@ -1,0 +1,274 @@
+(function () {
+  'use strict';
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Initialize Lucide Icons
+  function initIcons() {
+    if (!window.lucide) return;
+    window.lucide.createIcons();
+  }
+
+  // 1. Sticky Navbar & Active Link Highlight
+  function initNav() {
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    if (!navbar || !navLinks.length) return;
+    const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    function updateNav() {
+      navbar.classList.toggle('scrolled', window.scrollY > 30);
+      const scrollPos = window.scrollY + 120;
+      let currentId = 'home';
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollPos) {
+          currentId = sec.id;
+        }
+      }
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+      });
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+
+    // Mobile Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (!hamburger || !mobileMenu) return;
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // 2. Live Countdown to 19 February 2027, 09:00 AM IST
+  function initCountdown() {
+    const EVENT_START = new Date('2027-02-19T09:00:00+05:30').getTime();
+    const EVENT_END = new Date('2027-02-20T21:00:00+05:30').getTime();
+    const cdDays = document.getElementById('cdDays');
+    const cdHours = document.getElementById('cdHours');
+    const cdMins = document.getElementById('cdMins');
+    const cdSecs = document.getElementById('cdSecs');
+    const cdStatus = document.getElementById('cdStatus');
+    if (!cdDays || !cdHours || !cdMins || !cdSecs || !cdStatus) return;
+
+    function updateCountdown() {
+      const now = Date.now();
+      if (now >= EVENT_END) {
+        cdDays.textContent = '00';
+        cdHours.textContent = '00';
+        cdMins.textContent = '00';
+        cdSecs.textContent = '00';
+        cdStatus.textContent = 'EVENT CONCLUDED';
+        return;
+      }
+      if (now >= EVENT_START) {
+        cdDays.textContent = '00';
+        cdHours.textContent = '00';
+        cdMins.textContent = '00';
+        cdSecs.textContent = '00';
+        cdStatus.textContent = 'HACKATHON IN PROGRESS';
+        return;
+      }
+      const diff = EVENT_START - now;
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      cdDays.textContent = String(d).padStart(2, '0');
+      cdHours.textContent = String(h).padStart(2, '0');
+      cdMins.textContent = String(m).padStart(2, '0');
+      cdSecs.textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  }
+
+  // 3. Scroll Reveal & Animated Counters
+  function initReveal() {
+    const revealEls = document.querySelectorAll('.reveal');
+    const counterEls = document.querySelectorAll('[data-count]');
+    if (!revealEls.length && !counterEls.length) return;
+
+    if (prefersReducedMotion) {
+      revealEls.forEach(el => el.classList.add('visible'));
+      counterEls.forEach(el => {
+        const target = Number(el.dataset.count);
+        el.textContent = el.dataset.currency ? '₹' + target.toLocaleString('en-IN') : target;
+      });
+      return;
+    }
+
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    const counterObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.count);
+        const isCurrency = el.dataset.currency === 'true';
+        const duration = 1200;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = Math.floor(eased * target);
+          el.textContent = isCurrency ? '₹' + val.toLocaleString('en-IN') : val;
+          if (progress < 1) requestAnimationFrame(step);
+          else el.textContent = isCurrency ? '₹' + target.toLocaleString('en-IN') : target;
+        }
+        requestAnimationFrame(step);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.35 });
+    counterEls.forEach(el => counterObserver.observe(el));
+  }
+
+  // 4. FAQ Accordion
+  function initFaq() {
+    const faqButtons = document.querySelectorAll('.faq-btn');
+    if (!faqButtons.length) return;
+    faqButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const body = item.querySelector('.faq-body');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item.open').forEach(openItem => {
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+          openItem.querySelector('.faq-body').style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          body.style.maxHeight = body.scrollHeight + 'px';
+        }
+      });
+    });
+  }
+
+  // 7. Subtle Geometric Hero Canvas
+  function initCanvas() {
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let w, h;
+    function resizeCanvas() {
+      w = canvas.width = canvas.offsetWidth;
+      h = canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const nodes = Array.from({ length: 28 }, () => ({
+      x: Math.random() * (w || 1200),
+      y: Math.random() * (h || 800),
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.8 + 1
+    }));
+
+    function drawHeroBg() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+      ctx.lineWidth = 1;
+      const step = 64;
+      for (let x = 0; x < w; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (!prefersReducedMotion) {
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+        }
+        ctx.fillStyle = i % 4 === 0 ? 'rgba(255, 107, 44, 0.6)' : 'rgba(255, 255, 255, 0.25)';
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dist = Math.hypot(m.x - n.x, m.y - n.y);
+          if (dist < 140) {
+            ctx.strokeStyle = `rgba(255, 107, 44, ${0.12 * (1 - dist / 140)})`;
+            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+          }
+        }
+      }
+      if (!prefersReducedMotion) requestAnimationFrame(drawHeroBg);
+    }
+    drawHeroBg();
+  }
+
+  // 5 & 6. Registration Portal Button and Contact Form (integration points)
+  function initForms() {
+    // Registration Portal Button (Explicit Integration Point)
+    const regBtn = document.getElementById('regPortalBtn');
+    const regNotice = document.getElementById('regNotice');
+    if (regBtn && regNotice) {
+      regBtn.addEventListener('click', () => {
+        regNotice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        regNotice.style.borderColor = 'var(--accent-orange)';
+        setTimeout(() => { regNotice.style.borderColor = 'rgba(255, 107, 44, 0.25)'; }, 1200);
+      });
+    }
+
+    // Contact Form Validation (Explicit Integration Point)
+    const contactForm = document.getElementById('contactForm');
+    const contactFeedback = document.getElementById('contactFeedback');
+    if (contactForm && contactFeedback) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cName').value.trim();
+        const email = document.getElementById('cEmail').value.trim();
+        const subject = document.getElementById('cSubject').value.trim();
+        const message = document.getElementById('cMessage').value.trim();
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+        contactFeedback.className = 'form-feedback show';
+        if (!name || !emailOk || !subject || !message) {
+          contactFeedback.classList.add('error');
+          contactFeedback.textContent = 'Please complete all fields with a valid email address.';
+          return;
+        }
+        contactFeedback.classList.add('info');
+        contactFeedback.textContent = 'Validation passed. No backend endpoint is connected yet — attach your form service to submit.';
+      });
+    }
+  }
+
+  function boot() {
+    initIcons();
+    initNav();
+    initCountdown();
+    initReveal();
+    initFaq();
+    initCanvas();
+    initForms();
+  }
+
+  boot();
+})();
