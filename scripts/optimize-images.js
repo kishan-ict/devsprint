@@ -30,6 +30,29 @@ async function main() {
   await build('icon-512.png', 'new_favicon.png', (s, t) =>
     s.resize({ width: 512, height: 512, fit: 'cover' }).png({ compressionLevel: 9 }).toFile(t));
 
+  // Manifest icons served from a stable, unhashed path
+  const publicIcons = path.join(root, 'public', 'icons');
+  fs.mkdirSync(publicIcons, { recursive: true });
+  for (const size of [192, 512]) {
+    const source = src('new_favicon.png');
+    const target = path.join(publicIcons, `icon-${size}.png`);
+    if (isUpToDate(source, target)) {
+      console.log(`skip  public/icons/icon-${size}.png (up to date)`);
+    } else {
+      await sharp(source).resize({ width: size, height: size, fit: 'cover' }).png({ compressionLevel: 9 }).toFile(target);
+      console.log(`write public/icons/icon-${size}.png`);
+    }
+  }
+
+  // Social card also served from the site root so the absolute og:image URL resolves after deploy
+  const publicOg = path.join(root, 'public', 'og-image.jpg');
+  if (isUpToDate(src('og-image.jpg'), publicOg)) {
+    console.log('skip  public/og-image.jpg (up to date)');
+  } else {
+    fs.copyFileSync(src('og-image.jpg'), publicOg);
+    console.log('write public/og-image.jpg');
+  }
+
   // Social card copied unchanged
   const ogSource = src('og-image.jpg');
   const ogTarget = dest('og-image.jpg');
