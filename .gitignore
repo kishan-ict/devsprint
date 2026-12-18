@@ -3,6 +3,7 @@ dist/
 .superpowers/
 .hallmark/
 .vscode/
+docs/superpowers/
 .env
 .env.*
 test-results/
