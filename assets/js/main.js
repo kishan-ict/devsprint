@@ -2,8 +2,8 @@ import {
   createIcons, Activity, ArrowRight, BrainCircuit, Building2, Calendar, CheckCircle2,
   ClipboardCheck, Code2, Compass, Cpu, ExternalLink, Globe, GraduationCap, HeartPulse,
   Info, Landmark, Laptop2, Leaf, Lightbulb, Mail, MapPin, Menu, MessageSquareCode,
-  Network, Phone, Plus, Presentation, Puzzle, Share2, ShieldAlert, ShieldCheck,
-  Trophy, Users, Wrench
+  Network, Phone, Plus, Presentation, Puzzle, Radio, Share2, ShieldAlert, ShieldCheck,
+  Terminal, Trophy, Users, Wrench
 } from 'lucide';
 import { EVENT } from './event-config.js';
 
@@ -11,8 +11,8 @@ const ICONS = {
   Activity, ArrowRight, BrainCircuit, Building2, Calendar, CheckCircle2,
   ClipboardCheck, Code2, Compass, Cpu, ExternalLink, Globe, GraduationCap, HeartPulse,
   Info, Landmark, Laptop2, Leaf, Lightbulb, Mail, MapPin, Menu, MessageSquareCode,
-  Network, Phone, Plus, Presentation, Puzzle, Share2, ShieldAlert, ShieldCheck,
-  Trophy, Users, Wrench
+  Network, Phone, Plus, Presentation, Puzzle, Radio, Share2, ShieldAlert, ShieldCheck,
+  Terminal, Trophy, Users, Wrench
 };
 
 (function () {
@@ -145,7 +145,7 @@ const ICONS = {
         cdGrid.innerHTML = '';
         const msg = document.createElement('div');
         msg.className = 'cd-concluded';
-        msg.textContent = 'Hackathon concluded — thanks to everyone who joined.';
+        msg.textContent = 'Hackathon concluded. Thanks to everyone who joined.';
         cdGrid.appendChild(msg);
         return;
       }
@@ -331,7 +331,7 @@ const ICONS = {
 
     function drawHeroBg() {
       ctx.clearRect(0, 0, w, h);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+      ctx.strokeStyle = 'rgba(250, 248, 245, 0.05)';
       ctx.lineWidth = 1;
       const step = 64;
       for (let x = 0; x < w; x += step) {
@@ -348,7 +348,7 @@ const ICONS = {
           if (n.x < 0 || n.x > w) n.vx *= -1;
           if (n.y < 0 || n.y > h) n.vy *= -1;
         }
-        ctx.fillStyle = i % 4 === 0 ? 'rgba(255, 107, 44, 0.6)' : 'rgba(255, 255, 255, 0.25)';
+        ctx.fillStyle = i % 4 === 0 ? 'rgba(255, 107, 44, 0.6)' : 'rgba(250, 248, 245, 0.28)';
         ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
@@ -482,7 +482,7 @@ const ICONS = {
       e.preventDefault();
       if (fields.honeypot && fields.honeypot.value.trim() !== '') {
         contactFeedback.className = 'form-feedback show info';
-        contactFeedback.textContent = 'Thank you.';
+        contactFeedback.textContent = 'This form is not connected to a mail service yet, so nothing was sent.';
         return;
       }
 
@@ -518,8 +518,7 @@ const ICONS = {
         return;
       }
       contactFeedback.classList.add('info');
-      contactFeedback.textContent = `Thanks, ${name}! Your message has been validated.`;
-      contactForm.reset();
+      contactFeedback.textContent = 'This form is not connected to a mail service yet, so nothing was sent. Please reach the coordinators listed on this page.';
     });
   }
 

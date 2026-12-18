@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <script>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#1c1714">
   <title>DevSprint Hackathon 2027 | Marwadi University</title>
   <meta name="description" content="Join DevSprint Hackathon 2027 at Marwadi University. Innovate, build and create meaningful technology-driven solutions during a 36-hour hackathon.">
   <link rel="canonical" href="https://icthack.earth/">
@@ -21,7 +21,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="DevSprint Hackathon 2027 — Innovate. Build. Impact.">
+  <meta property="og:image:alt" content="DevSprint Hackathon 2027: Innovate. Build. Impact.">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
@@ -58,27 +58,25 @@
   }
   </script>
 
-  <!-- Typography: Space Grotesk & Inter -->
+  <!-- Typography: Space Grotesk (display), Inter (UI), JetBrains Mono (technical) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <!-- 1. NAVIGATION BAR -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <div class="nav-brands">
         <a href="#home" class="brand-devsprint">
-          <img src="/assets/img/logo-400.webp" width="400" height="133" alt="">
-          <span>DevSprint <span class="logo-accent">2027</span></span>
+          <img src="/assets/img/logo-400.webp" width="400" height="133" alt="DevSprint Hackathon 2027">
         </a>
-        <div class="brand-divider"></div>
+        <div class="brand-divider" aria-hidden="true"></div>
         <div class="brand-mu">
-          <img src="/assets/img/mu-logo-96.webp" width="289" height="96" alt="">
+          <img src="/assets/img/mu-logo-96.webp" width="289" height="96" alt="Marwadi University">
         </div>
       </div>
 
@@ -94,7 +92,7 @@
       </ul>
 
       <div class="nav-actions">
-        <a href="#register" class="btn btn-primary nav-cta" data-register>Register Now</a>
+        <a href="#register" class="btn btn-frame nav-cta" data-register>Register Now</a>
         <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
           <i class="icon" data-lucide="menu"></i>
         </button>
@@ -111,56 +109,53 @@
     <a href="#prizes">Prizes</a>
     <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
-    <a href="#register" class="btn btn-primary" data-register>Register Now</a>
+    <a href="#register" class="btn btn-frame" data-register>Register Now</a>
   </nav>
 
   <main id="main">
-    <!-- 2. HERO SECTION -->
     <section id="home" class="hero">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-glow" aria-hidden="true"></div>
-
-      <div class="container hero-content">
-        <div class="hero-badge reveal">
-          <span></span>
-          Department of ICT, Marwadi University
+      <div class="container hero-inner">
+        <div class="hero-ticker">
+          <span class="ticker-seg ticker-live"><span class="ticker-dot" aria-hidden="true"></span>[ Registrations Open ]</span>
+          <span class="ticker-seg" aria-hidden="true">·</span>
+          <span class="ticker-seg">36-Hour Offline Sprint</span>
+          <span class="ticker-seg" aria-hidden="true">·</span>
+          <span class="ticker-seg">₹1,50,000 Prize Pool</span>
         </div>
 
-        <h1 class="hero-title reveal">
-          DevSprint <span class="accent">2027</span>
-        </h1>
+        <h1 class="hero-title">DevSprint 2027</h1>
 
-        <p class="hero-motto reveal">INNOVATE. BUILD. IMPACT.</p>
-
-        <p class="hero-desc reveal">
-          A 36-hour hackathon where innovative minds come together to transform ideas into meaningful solutions through technology.
-        </p>
-
-        <div class="hero-meta reveal">
-          <div class="hero-meta-item">
-            <i class="icon" data-lucide="calendar"></i>
-            <span data-event-date="rounds">19–20 February 2027</span>
+        <div class="hero-main">
+          <p class="hero-motto">Innovate. Build. Impact.</p>
+          <p class="hero-desc">
+            A 36-hour hackathon where innovative minds come together to transform ideas into meaningful solutions through technology.
+          </p>
+          <div class="hero-ctas">
+            <a href="#register" class="btn btn-primary" data-register>
+              <span>Register Now</span>
+              <i class="icon" data-lucide="arrow-right"></i>
+            </a>
+            <a href="#about" class="btn btn-frame">
+              <span>Explore Event</span>
+            </a>
           </div>
-          <div class="hero-meta-item">
-            <i class="icon" data-lucide="map-pin"></i>
-            <span>Marwadi University Campus</span>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <i class="icon" data-lucide="calendar"></i>
+              <span data-event-date="rounds">19 and 20 February 2027</span>
+            </div>
+            <div class="hero-meta-item">
+              <i class="icon" data-lucide="map-pin"></i>
+              <span>Marwadi University Campus</span>
+            </div>
           </div>
         </div>
 
-        <div class="hero-ctas reveal">
-          <a href="#register" class="btn btn-primary" data-register>
-            <span>Register Now</span>
-            <i class="icon" data-lucide="arrow-right"></i>
-          </a>
-          <a href="#about" class="btn btn-secondary">
-            <span>Explore Event</span>
-          </a>
-        </div>
-
-        <div class="countdown-box reveal">
+        <aside class="countdown-box" aria-label="Grand Finale Countdown">
           <div class="countdown-header">
-            <span>Grand Finale Countdown</span>
-            <span class="countdown-status" id="cdStatus">19 Feb 2027 • 09:00 AM IST</span>
+            <span class="countdown-title">T-Minus to Grand Finale</span>
+            <span class="countdown-status" id="cdStatus">19 Feb 2027, 9:00 AM IST</span>
           </div>
           <div class="countdown-grid" id="cdGrid">
             <div class="cd-item">
@@ -180,289 +175,344 @@
               <div class="cd-lbl">Seconds</div>
             </div>
           </div>
-        </div>
+          <div class="cd-spec">Team Size: 1–4 · Entry: ₹100 · Mode: On-Campus</div>
+        </aside>
       </div>
     </section>
 
-    <!-- 3. ABOUT DevSprint -->
     <section id="about">
       <div class="container">
-        <div class="section-kicker reveal">About DevSprint</div>
-        <h2 class="section-title reveal">Where Innovation Meets Execution.</h2>
+        <h2 class="section-title">Where Innovation Meets Execution.</h2>
 
         <div class="about-grid">
-          <div class="about-text reveal">
+          <div class="about-text">
             <p>
               DevSprint Hackathon 2027 is designed to bring together students, developers, designers, and innovators to develop technology-driven solutions for real-world problems.
             </p>
             <p>
-              Hosted by the Department of Information and Communication Technology at Marwadi University, DevSprint challenges teams to move beyond concepts—architecting, building, and pitching working prototypes under real-world constraints.
+              Hosted by the Department of Information and Communication Technology at Marwadi University, DevSprint challenges teams to move beyond concepts: architecting, building, and pitching working prototypes under real-world constraints.
             </p>
 
-            <div class="about-pillars">
-              <div class="pillar-item"><i class="icon" data-lucide="lightbulb"></i><span>Innovation</span></div>
-              <div class="pillar-item"><i class="icon" data-lucide="users"></i><span>Collaboration</span></div>
-              <div class="pillar-item"><i class="icon" data-lucide="code-2"></i><span>Technical Excellence</span></div>
-              <div class="pillar-item"><i class="icon" data-lucide="puzzle"></i><span>Creative Problem-Solving</span></div>
-              <div class="pillar-item pillar-item--full"><i class="icon" data-lucide="globe"></i><span>Real-World Impact</span></div>
-            </div>
+            <ul class="about-pillars">
+              <li class="pillar-item">Innovation</li>
+              <li class="pillar-item">Collaboration</li>
+              <li class="pillar-item">Technical Excellence</li>
+              <li class="pillar-item">Creative Problem-Solving</li>
+              <li class="pillar-item">Real-World Impact</li>
+            </ul>
           </div>
 
-          <div class="about-visual reveal">
+          <aside class="about-visual" aria-label="Host institutions">
             <div class="inst-logos">
               <div class="inst-logo-box">
                 <img src="/assets/img/mu-logo-96.webp" width="289" height="96" loading="lazy" decoding="async" alt="">
               </div>
               <div class="inst-logo-box">
-                <img src="/assets/img/ict-logo-96.webp" width="181" height="96" loading="lazy" decoding="async" alt="">
+                <img src="/assets/img/ict-logo.svg" class="ict-logo" width="181" height="96" loading="lazy" decoding="async" alt="">
               </div>
             </div>
             <blockquote class="about-visual-quote">
-              "Transform bold ideas into working technology solutions during an intensive 36-hour engineering sprint."
+              “Transform bold ideas into working technology solutions during an intensive 36-hour engineering sprint.”
             </blockquote>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- 4. EVENT HIGHLIGHTS -->
     <section class="highlights-section" aria-label="Event Highlights">
       <div class="container">
         <h2 class="visually-hidden">Event Highlights</h2>
         <div class="stats-grid">
-          <div class="stat-card reveal">
-            <div class="stat-val" data-count="36">0</div>
+          <div class="stat-card">
+            <div class="stat-val" data-count="36">36</div>
             <div class="stat-label">Hours of Innovation</div>
           </div>
-          <div class="stat-card reveal">
-            <div class="stat-val" data-count="4">0</div>
+          <div class="stat-card">
+            <div class="stat-val" data-count="4">4</div>
             <div class="stat-label">Technical Domains</div>
           </div>
-          <div class="stat-card reveal">
-            <div class="stat-val" data-count="6">0</div>
+          <div class="stat-card">
+            <div class="stat-val" data-count="6">6</div>
             <div class="stat-label">Impact Tracks</div>
           </div>
-          <div class="stat-card reveal">
-            <div class="stat-val" data-count="150000" data-currency="true">₹0</div>
+          <div class="stat-card">
+            <div class="stat-val" data-count="150000" data-currency="true">₹1,50,000</div>
             <div class="stat-label">Total Prize Pool</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. TECHNICAL DOMAINS -->
     <section id="domains">
       <div class="container">
-        <div class="section-kicker reveal">Technology Stack</div>
-        <h2 class="section-title reveal">Explore the Technology Domains.</h2>
-        <p class="section-subtitle reveal">Choose the core engineering domain that powers your solution.</p>
+        <h2 class="section-title">Explore the Technology Domains.</h2>
+        <p class="section-subtitle">Choose the core engineering domain that powers your solution.</p>
 
         <div class="cards-grid-4">
-          <div class="feature-card reveal">
-            <div class="card-icon"><i class="icon" data-lucide="brain-circuit"></i></div>
+          <article class="feature-card">
+            <div class="card-top">
+              <span class="card-index">[01 // AI &amp; ML]</span>
+              <i class="icon" data-lucide="cpu"></i>
+            </div>
             <h3>Artificial Intelligence (AI)</h3>
             <p>Build intelligent systems using machine learning, computer vision, natural language processing, and predictive analytics.</p>
-          </div>
-          <div class="feature-card reveal">
-            <div class="card-icon"><i class="icon" data-lucide="laptop-2"></i></div>
+            <div class="card-tags"><span>LLMs</span><span>Computer Vision</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-top">
+              <span class="card-index">[02 // Software]</span>
+              <i class="icon" data-lucide="terminal"></i>
+            </div>
             <h3>Software Development</h3>
             <p>Architect scalable web and mobile applications with modern frameworks, clean APIs, and responsive user experiences.</p>
-          </div>
-          <div class="feature-card reveal">
-            <div class="card-icon"><i class="icon" data-lucide="cpu"></i></div>
+            <div class="card-tags"><span>Full-Stack</span><span>Cloud Native</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-top">
+              <span class="card-index">[03 // IoT]</span>
+              <i class="icon" data-lucide="radio"></i>
+            </div>
             <h3>Internet of Things (IoT)</h3>
             <p>Connect sensors, embedded hardware, and cloud telemetry to solve physical-world automation and monitoring challenges.</p>
-          </div>
-          <div class="feature-card reveal">
-            <div class="card-icon"><i class="icon" data-lucide="shield-check"></i></div>
+            <div class="card-tags"><span>Embedded</span><span>MQTT</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-top">
+              <span class="card-index">[04 // Security]</span>
+              <i class="icon" data-lucide="shield-check"></i>
+            </div>
             <h3>Cybersecurity</h3>
             <p>Design resilient defense tools, threat detection systems, privacy-preserving architectures, and secure digital workflows.</p>
-          </div>
+            <div class="card-tags"><span>Zero-Trust</span><span>AppSec</span></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 6. SOCIETAL IMPACT TRACKS -->
     <section id="tracks" class="section--alt">
       <div class="container">
-        <div class="section-kicker reveal">Problem Areas</div>
-        <h2 class="section-title reveal">Build Solutions That Matter.</h2>
-        <div class="tracks-clarification reveal">
+        <h2 class="section-title">Build Solutions That Matter.</h2>
+        <p class="tracks-clarification">
           <i class="icon icon--sm" data-lucide="info"></i>
           <span>Technical domains represent the technologies you use; impact tracks represent the problem areas you solve.</span>
-        </div>
+        </p>
 
         <div class="cards-grid-3">
-          <div class="feature-card reveal">
-            <div class="card-icon"><i class="icon" data-lucide="graduation-cap"></i></div>
+          <article class="feature-card">
+            <div class="card-top">
+              <span class="card-index">[01 // Education]</span>
+              <i class="icon" data-lucide="graduation-cap"></i>
+            </div>
             <h3>Education</h3>
             <p>Improve learning accessibility, personalized instruction, skill assessment, and campus collaboration.</p>
-          </div>
-          <div class="feature-card reveal">
-            <div class="card-icon"><i class="icon" data-lucide="shield-alert"></i></div>
-            <h3>Women's Safety</h3>
+            <div class="card-tags"><span>EdTech</span><span>Assessment</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-top">
+              <span class="card-index">[02 // Women’s Safety]</span>
+              <i class="icon" data-lucide="shield-alert"></i>
+            </div>
+            <h3>Women’s Safety</h3>
             <p>Create reliable emergency response, real-time location awareness, and preventive safety technologies.</p>
-          </div>
-          <div class="feature-card reveal">
-            <div class="card-icon"><i class="icon" data-lucide="activity"></i></div>
+            <div class="card-tags"><span>Safety</span><span>Alerting</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-top">
+              <span class="card-index">[03 // Sports &amp; Fitness]</span>
+              <i class="icon" data-lucide="activity"></i>
+            </div>
             <h3>Sports &amp; Fitness</h3>
             <p>Develop performance tracking, injury prevention, coaching analytics, and active lifestyle platforms.</p>
-          </div>
-          <div class="feature-card reveal">
-            <div class="card-icon"><i class="icon" data-lucide="leaf"></i></div>
+            <div class="card-tags"><span>Wearables</span><span>Analytics</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-top">
+              <span class="card-index">[04 // Environment]</span>
+              <i class="icon" data-lucide="leaf"></i>
+            </div>
             <h3>Environment</h3>
             <p>Tackle sustainability, waste management, energy efficiency, and environmental monitoring.</p>
-          </div>
-          <div class="feature-card reveal">
-            <div class="card-icon"><i class="icon" data-lucide="landmark"></i></div>
+            <div class="card-tags"><span>Sensing</span><span>Sustainability</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-top">
+              <span class="card-index">[05 // Finance]</span>
+              <i class="icon" data-lucide="landmark"></i>
+            </div>
             <h3>Finance</h3>
             <p>Build transparent financial literacy tools, fraud detection, and inclusive digital payment workflows.</p>
-          </div>
-          <div class="feature-card reveal">
-            <div class="card-icon"><i class="icon" data-lucide="heart-pulse"></i></div>
+            <div class="card-tags"><span>FinTech</span><span>Fraud Detection</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-top">
+              <span class="card-index">[06 // Healthcare]</span>
+              <i class="icon" data-lucide="heart-pulse"></i>
+            </div>
             <h3>Healthcare</h3>
             <p>Enable early diagnostics, patient care coordination, telemedicine, and accessible health records.</p>
-          </div>
+            <div class="card-tags"><span>HealthTech</span><span>Records</span></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 7. HACKATHON JOURNEY -->
     <section id="timeline">
       <div class="container">
-        <div class="section-kicker reveal">Event Roadmap</div>
-        <h2 class="section-title reveal">Three Rounds. One Innovation Journey.</h2>
-        <p class="section-subtitle reveal">From initial online screening to the 36-hour grand finale at Marwadi University.</p>
+        <h2 class="section-title">Three Rounds. One Innovation Journey.</h2>
+        <p class="section-subtitle">From initial online screening to the 36-hour grand finale at Marwadi University.</p>
 
         <div class="timeline-grid">
-          <div class="round-card reveal">
-            <div class="round-marker">01</div>
-            <div class="round-date" data-event-date="round1">26 January 2027</div>
-            <h3>Round 01 — Online Screening</h3>
+          <article class="round-card is-milestone">
+            <div class="round-meta">
+              <span class="round-code">Milestone_01 // Registration</span>
+              <span class="round-stamp">Status: Open</span>
+            </div>
+            <h3>Registration Open</h3>
             <ul class="round-list">
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Online MCQ assessment</span></li>
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>10 questions • 15 minutes</span></li>
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Teams of 1–4 participants</span></li>
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Approximately 500 expected participants</span></li>
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Top 200 advance</span></li>
+              <li>Teams of 1 to 4 participants</li>
+              <li>₹100 per team</li>
+              <li>Register for Round 01 online screening to qualify</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="round-card reveal">
-            <div class="round-marker">02</div>
-            <div class="round-date" data-event-date="round2">9 February 2027</div>
-            <h3>Round 02 — Ideation &amp; Architecture Evaluation</h3>
+          <article class="round-card">
+            <div class="round-meta">
+              <span class="round-code">Phase_01 // Screening</span>
+              <span class="round-stamp" data-event-date="round1">26 January 2027</span>
+            </div>
+            <h3>Round 01: Online Screening</h3>
             <ul class="round-list">
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Submit a six-slide presentation</span></li>
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Explain the proposed solution</span></li>
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Present the technical architecture</span></li>
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Demonstrate innovation and feasibility</span></li>
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Top 120 participants advance (~30–40 teams)</span></li>
+              <li>Online MCQ assessment</li>
+              <li>10 questions in 15 minutes</li>
+              <li>Teams of 1 to 4 participants</li>
+              <li>Approximately 500 expected participants</li>
+              <li>Top 200 advance</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="round-card reveal">
-            <div class="round-marker">03</div>
-            <div class="round-date" data-event-date="rounds">19–20 February 2027</div>
-            <h3>Round 03 — Grand Finale</h3>
+          <article class="round-card is-milestone">
+            <div class="round-meta">
+              <span class="round-code">Phase_02 // Idea Submission</span>
+              <span class="round-stamp" data-event-date="round2">9 February 2027</span>
+            </div>
+            <h3>Round 02: Ideation &amp; Architecture Evaluation</h3>
             <ul class="round-list">
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>36-hour offline hackathon</span></li>
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Marwadi University Campus</span></li>
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Prototype development</span></li>
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Mentorship and evaluation</span></li>
-              <li><i class="icon icon--sm" data-lucide="check-circle-2"></i><span>Final project presentations</span></li>
+              <li>Submit a six-slide presentation</li>
+              <li>Explain the proposed solution</li>
+              <li>Present the technical architecture</li>
+              <li>Demonstrate innovation and feasibility</li>
+              <li>Top 120 participants advance (about 30 to 40 teams)</li>
             </ul>
-          </div>
+          </article>
+
+          <article class="round-card is-milestone">
+            <div class="round-meta">
+              <span class="round-code">Phase_03 // Finale Kickoff</span>
+              <span class="round-stamp" data-event-date="start">19 Feb 2027, 09:00 AM IST</span>
+            </div>
+            <h3>Round 03: Grand Finale</h3>
+            <ul class="round-list">
+              <li>36-hour offline hackathon</li>
+              <li>Marwadi University Campus</li>
+              <li>Prototype development</li>
+              <li>Mentorship and evaluation</li>
+              <li>Final project presentations</li>
+            </ul>
+          </article>
+
+          <article class="round-card is-milestone">
+            <div class="round-meta">
+              <span class="round-code">Milestone_04 // Jury Pitch</span>
+              <span class="round-stamp">20 Feb 2027</span>
+            </div>
+            <h3>Jury Pitch &amp; Awards Ceremony</h3>
+            <ul class="round-list">
+              <li>Final project presentations</li>
+              <li>Jury evaluation</li>
+              <li>Awards ceremony</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="experience" id="experience">
+          <h3 class="experience-title">The 36-Hour Experience.</h3>
+          <p class="experience-subtitle">What qualified finalists can expect during the offline grand finale at Marwadi University.</p>
+          <ul class="exp-grid">
+            <li class="exp-item">36-hour collaborative workspace</li>
+            <li class="exp-item">Mentorship sessions</li>
+            <li class="exp-item">Technical discussions</li>
+            <li class="exp-item">Project development</li>
+            <li class="exp-item">Jury evaluations</li>
+            <li class="exp-item">Networking</li>
+            <li class="exp-item">Final presentations</li>
+            <li class="exp-item">Awards ceremony</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 8. PRIZE POOL -->
     <section id="prizes" class="section--alt">
       <div class="container">
-        <div class="section-kicker reveal">Awards &amp; Recognition</div>
-        <h2 class="section-title reveal">Innovation Deserves Recognition.</h2>
+        <h2 class="section-title">Innovation Deserves Recognition.</h2>
 
-        <div class="prize-hero-card reveal">
+        <div class="prize-hero-card">
           <div class="prize-hero-label">Total Prize Pool</div>
           <div class="prize-hero-amount">₹1,50,000</div>
           <p class="prize-sub-note">Awarded across all six societal impact tracks plus two special awards.</p>
         </div>
 
         <div class="prize-tiers">
-          <div class="prize-card reveal">
-            <div class="prize-rank">First Prize (Per Track)</div>
-            <div class="prize-amount"><span>₹10,000</span></div>
+          <article class="prize-card">
+            <h3 class="prize-rank">First Prize (Per Track)</h3>
             <p class="prize-desc">Awarded to the top team in each of the 6 tracks</p>
-          </div>
-          <div class="prize-card reveal">
-            <div class="prize-rank">Second Prize (Per Track)</div>
-            <div class="prize-amount"><span>₹7,500</span></div>
+            <div class="prize-amount"><span>₹10,000</span></div>
+          </article>
+          <article class="prize-card">
+            <h3 class="prize-rank">Second Prize (Per Track)</h3>
             <p class="prize-desc">Awarded to the runner-up in each of the 6 tracks</p>
-          </div>
-          <div class="prize-card reveal">
-            <div class="prize-rank">Third Prize (Per Track)</div>
-            <div class="prize-amount"><span>₹5,000</span></div>
+            <div class="prize-amount"><span>₹7,500</span></div>
+          </article>
+          <article class="prize-card">
+            <h3 class="prize-rank">Third Prize (Per Track)</h3>
             <p class="prize-desc">Awarded to the third-place team in each of the 6 tracks</p>
-          </div>
+            <div class="prize-amount"><span>₹5,000</span></div>
+          </article>
         </div>
 
         <div class="special-awards">
-          <div class="special-card reveal">
+          <article class="special-card">
             <div class="special-info">
-              <h4>Best Innovation Award</h4>
+              <h3>Best Innovation Award</h3>
               <p>Recognizing the most original and impactful technical breakthrough.</p>
             </div>
             <div class="special-val">₹7,500</div>
-          </div>
-          <div class="special-card reveal">
+          </article>
+          <article class="special-card">
             <div class="special-info">
-              <h4>Best Girl Team Award</h4>
+              <h3>Best Girl Team Award</h3>
               <p>Eligibility: all team members must be girls.</p>
             </div>
             <div class="special-val">₹7,500</div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 9. EVENT EXPERIENCE -->
-    <section id="experience">
+    <section id="register" class="section--ink">
       <div class="container">
-        <div class="section-kicker reveal">On Campus</div>
-        <h2 class="section-title reveal">The 36-Hour Experience.</h2>
-        <p class="section-subtitle reveal">What qualified finalists can expect during the offline grand finale at Marwadi University.</p>
-
-        <div class="exp-grid">
-          <div class="exp-item reveal"><i class="icon icon--lg" data-lucide="building-2"></i><span>36-hour collaborative workspace</span></div>
-          <div class="exp-item reveal"><i class="icon icon--lg" data-lucide="compass"></i><span>Mentorship sessions</span></div>
-          <div class="exp-item reveal"><i class="icon icon--lg" data-lucide="message-square-code"></i><span>Technical discussions</span></div>
-          <div class="exp-item reveal"><i class="icon icon--lg" data-lucide="wrench"></i><span>Project development</span></div>
-          <div class="exp-item reveal"><i class="icon icon--lg" data-lucide="clipboard-check"></i><span>Jury evaluations</span></div>
-          <div class="exp-item reveal"><i class="icon icon--lg" data-lucide="network"></i><span>Networking</span></div>
-          <div class="exp-item reveal"><i class="icon icon--lg" data-lucide="presentation"></i><span>Final presentations</span></div>
-          <div class="exp-item reveal"><i class="icon icon--lg" data-lucide="trophy"></i><span>Awards ceremony</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. REGISTRATION SECTION -->
-    <section id="register" class="section--alt">
-      <div class="container">
-        <div class="reg-container reveal">
+        <div class="reg-container">
           <div>
-            <div class="section-kicker">Participate</div>
             <h2 class="section-title">Your Innovation Journey Starts Here.</h2>
             <p class="reg-lead">
-              Open to students ready to compete in teams of <strong>1–4 participants</strong>. Register for Round 01 online screening to qualify for the 36-hour Grand Finale.
+              Open to students ready to compete in teams of <strong>1 to 4 participants</strong>. Register for Round 01 online screening to qualify for the 36-hour Grand Finale.
             </p>
             <div class="reg-fees">
               <div class="fee-box">
-                <div class="fee-val">₹100 <span class="fee-note">/ team</span></div>
+                <div class="fee-val">₹100 <span class="fee-note">per team</span></div>
                 <div class="fee-lbl">Initial Online Assessment</div>
               </div>
               <div class="fee-box">
-                <div class="fee-val">₹500 <span class="fee-note">/ participant</span></div>
+                <div class="fee-val">₹500 <span class="fee-note">per participant</span></div>
                 <div class="fee-lbl">Qualified Finalists (Grand Finale)</div>
               </div>
             </div>
@@ -471,7 +521,7 @@
           <div class="reg-action-box" id="regPortalBox">
             <h3 class="reg-action-title">Registration Portal</h3>
             <p class="reg-action-desc">
-              Register your team below to take the Round 01 online screening assessment.
+              Register your team to take the Round 01 online screening assessment.
             </p>
             <a class="btn btn-primary" href="https://icthack.earth/#register" data-register target="_blank" rel="noopener">
               <span>Register Now</span>
@@ -482,11 +532,9 @@
       </div>
     </section>
 
-    <!-- 11. FAQ -->
     <section id="faq">
       <div class="container">
-        <div class="section-kicker reveal">Support</div>
-        <h2 class="section-title reveal">Frequently Asked Questions.</h2>
+        <h2 class="section-title">Frequently Asked Questions.</h2>
 
         <div class="faq-list" id="faqList">
           <div class="faq-item">
@@ -507,11 +555,11 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-btn" id="faq-btn-5" aria-expanded="false" aria-controls="faq-body-5"><span>What are the impact tracks?</span><i class="icon" data-lucide="plus"></i></button>
-            <div class="faq-body" id="faq-body-5" role="region" aria-labelledby="faq-btn-5"><div class="faq-body-inner">The six societal impact tracks are Education, Women's Safety, Sports &amp; Fitness, Environment, Finance, and Healthcare.</div></div>
+            <div class="faq-body" id="faq-body-5" role="region" aria-labelledby="faq-btn-5"><div class="faq-body-inner">The six societal impact tracks are Education, Women’s Safety, Sports &amp; Fitness, Environment, Finance, and Healthcare.</div></div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-btn" id="faq-btn-6" aria-expanded="false" aria-controls="faq-body-6"><span>What are the three rounds?</span><i class="icon" data-lucide="plus"></i></button>
-            <div class="faq-body" id="faq-body-6" role="region" aria-labelledby="faq-btn-6"><div class="faq-body-inner">Round 01 (26 Jan 2027): Online MCQ assessment (10 questions, 15 minutes; top 200 advance). Round 02 (9 Feb 2027): Ideation &amp; Architecture Evaluation via a six-slide presentation (top 120 participants advance). Round 03 (19–20 Feb 2027): 36-hour offline Grand Finale at Marwadi University Campus.</div></div>
+            <div class="faq-body" id="faq-body-6" role="region" aria-labelledby="faq-btn-6"><div class="faq-body-inner">Round 01 (26 Jan 2027): Online MCQ assessment with 10 questions in 15 minutes; top 200 advance. Round 02 (9 Feb 2027): Ideation &amp; Architecture Evaluation via a six-slide presentation; top 120 participants advance. Round 03 (19 and 20 Feb 2027): 36-hour offline Grand Finale at Marwadi University Campus.</div></div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-btn" id="faq-btn-7" aria-expanded="false" aria-controls="faq-body-7"><span>What is the registration fee?</span><i class="icon" data-lucide="plus"></i></button>
@@ -533,14 +581,12 @@
       </div>
     </section>
 
-    <!-- 12. CONTACT & ORGANIZERS -->
     <section id="contact" class="section--alt">
       <div class="container">
-        <div class="section-kicker reveal">Get In Touch</div>
-        <h2 class="section-title reveal">Let's Connect.</h2>
+        <h2 class="section-title">Let’s Connect.</h2>
 
         <div class="contact-grid">
-          <div class="reveal">
+          <div>
             <div class="org-cards">
               <div class="org-card">
                 <div class="org-role">Faculty Coordinator</div>
@@ -558,7 +604,7 @@
             </div>
           </div>
 
-          <form class="contact-form reveal" id="contactForm" method="post" novalidate>
+          <form class="contact-form" id="contactForm" method="post" novalidate data-endpoint="">
             <div class="form-group">
               <label for="cName">Name</label>
               <input type="text" id="cName" name="name" class="form-control" placeholder="Your full name" autocomplete="name" maxlength="100" inputmode="text" required>
@@ -573,7 +619,7 @@
             </div>
             <div class="form-group">
               <label for="cMessage">Message</label>
-              <textarea id="cMessage" name="message" class="form-control" placeholder="Write your message..." maxlength="2000" required></textarea>
+              <textarea id="cMessage" name="message" class="form-control" placeholder="Write your message…" maxlength="2000" required></textarea>
             </div>
             <div class="hp-field" aria-hidden="true">
               <label for="cWebsite">Leave this field empty</label>
@@ -587,7 +633,6 @@
     </section>
   </main>
 
-  <!-- 13. FOOTER -->
   <footer>
     <div class="container">
       <div class="footer-top">
@@ -595,16 +640,19 @@
           <div class="footer-logos">
             <img src="/assets/img/logo-400.webp" width="400" height="133" loading="lazy" alt="" class="ds-logo">
             <div class="inst-pill"><img src="/assets/img/mu-logo-96.webp" width="289" height="96" loading="lazy" alt=""></div>
-            <div class="inst-pill"><img src="/assets/img/ict-logo-96.webp" width="181" height="96" loading="lazy" alt=""></div>
+            <div class="inst-pill"><img src="/assets/img/ict-logo.svg" class="ict-logo" width="181" height="96" loading="lazy" alt=""></div>
           </div>
           <p class="footer-desc">
             Hosted by the Department of Information and Communication Technology, Marwadi University.
           </p>
-          <div class="footer-meta"><span data-event-date="rounds">19–20 February 2027</span> • Marwadi University Campus</div>
+          <div class="footer-meta">
+            <span data-event-date="rounds">19 and 20 February 2027</span>
+            <span>Marwadi University Campus</span>
+          </div>
         </div>
 
         <div class="footer-col">
-          <h4>Quick Navigation</h4>
+          <h3 class="footer-head">Quick Navigation</h3>
           <ul class="footer-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
@@ -616,11 +664,10 @@
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
-
       </div>
 
       <div class="footer-bottom">
-        <span>© 2027 DevSprint Hackathon • Department of ICT, Marwadi University.</span>
+        <span>© 2027 DevSprint Hackathon. Department of ICT, Marwadi University.</span>
       </div>
     </div>
   </footer>
